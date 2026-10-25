@@ -1302,6 +1302,67 @@ class calificaciones extends imcrea
 
 
     // 
+    /**
+     * Ponderado (porcentaje) de cada tipo de nota del modelo c_{year}.
+     * Son los mismos valores que usa el boletin (generar_p.php).
+     */
+    const PONDERADOS = array(
+        "A" => 2.5,
+        "B" => 1.7,
+        "C" => 1.7,
+        "D" => 1.7,
+        "E" => 1,
+        "F" => 1,
+        "G" => 1,
+        "H" => 8,
+        "I" => 9.5,
+        "J" => 5.3
+    );
+
+    /**
+     * Tipos de nota que se califican en cada una de las 8 semanas del periodo.
+     * Igual que en el boletin: la semana 4 incluye H, la 5 no tiene A
+     * y la 8 solo tiene E, F, G, I y J.
+     */
+    const NOTAS_POR_SEMANA = array(
+        1 => ["A", "B", "C", "D", "E", "F", "G"],
+        2 => ["A", "B", "C", "D", "E", "F", "G"],
+        3 => ["A", "B", "C", "D", "E", "F", "G"],
+        4 => ["A", "B", "C", "D", "E", "F", "G", "H"],
+        5 => ["B", "C", "D", "E", "F", "G"],
+        6 => ["A", "B", "C", "D", "E", "F", "G"],
+        7 => ["A", "B", "C", "D", "E", "F", "G"],
+        8 => ["E", "F", "G", "I", "J"]
+    );
+
+    /**
+     * @brief Calcula la nota acumulada de un periodo a partir de una fila de c_{year}.
+     *
+     * @param array $fila    Fila de la tabla c_{year} (un alumno en una materia).
+     * @param int   $periodo Periodo de 1 a 4.
+     * @return float Nota del periodo sin tener en cuenta la recuperacion.
+     *
+     * La materia disciplina (id_materia = 20) tiene una sola nota por periodo
+     * en la columna D_p{periodo}. Las demas materias suman cada nota semanal
+     * multiplicada por su ponderado y dividen entre 100.
+     */
+    public static function nota_periodo(array $fila, int $periodo): float
+    {
+        if (intval($fila["id_materia"] ?? 0) === 20) {
+            return floatval($fila["D_p" . $periodo] ?? 0);
+        }
+
+        // cada periodo tiene 8 semanas: el periodo 2 empieza en la semana 9
+        $base = 8 * ($periodo - 1);
+        $suma = 0;
+        foreach (self::NOTAS_POR_SEMANA as $semana => $tipos) {
+            foreach ($tipos as $tipo) {
+                $suma += floatval($fila[($base + $semana) . $tipo] ?? 0) * self::PONDERADOS[$tipo];
+            }
+        }
+        return $suma / 100;
+    }
+
     public function get_notas_bulk(array $ids_alumno, array $materias_con_area, int $year)
     {
 

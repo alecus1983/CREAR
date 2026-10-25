@@ -946,117 +946,57 @@ function boletin_disciplina() {
 }
 
 
-// funcion que crea un cuadro de notas por cada alumno de un grado para un determinado año
+// funcion que muestra en una tabla el cuadro de notas de todos los
+// estudiantes de un grado, curso y jornada en una materia, para el año
+// y hasta el periodo seleccionados. Las notas se toman de la tabla c_{year}
 function cuadro() {
 
-
   // Validaciones
-  if ($("#periodos").val() == "-1") {
-    swal("Atención", "Por favor, seleccione un periodo.", "warning");
-    $('#periodos').css('background-color', 'lightcoral'); // Resaltar el campo
-    return; // Detiene la ejecución
-  }
-  if ($("#id_g").val() == "-1" || $("#id_g").val() == null) {
-    swal("Atención", "Por favor, seleccione un grado.", "warning");
-    $('#id_g').css('background-color', 'lightcoral'); // Resaltar el campo
-    return; // Detiene la ejecución
-  }
-
-  $('#loader').show();
-  // esta función permite generar un un boletin en formato pdf
-  // se almacena  en la variable año
-  // alamcena el año seleccionado ( año lectivo calendario A)
-  var year = $("#years").val();
-  // se almacena la variable periodos con el periodo academico
-  // a seleccionar
-  var periodos = $('select#periodos').val(); //
-  // la variable grados guarda codigo del grado del estudiante
-  var grados = $("#id_g").val();
-  // agrego la jornada
-  var jornada = $("#jornada").val();
-  // describo el curso
-  var curso = $("#id_c").val();
-  // listado de estudiantes
-  // var l = array();
-
-  // si el grado es negativo significa que  no se ha seleccionado ningun atributo
-  // en el selector
-  if (grados < 0) {
-    swal("Favor seleccione un grado");
-  }
-  // si los periodos son iguales a menos uno es porque no se ha seleccionado ningun
-  // atributo en el selector de peridos
-  else if (periodos < 0) {
-    swal("Favor seleccione un periodo");
-  } else {
-
-    // se invoca a funcion que retorna el listado de estudiantes de un grado
-    $("#avance").html("");
-    // se carga el loader
-    $(".loader").show();
-    // variable para almacenar las listas
-    var l;
-
-    // se consulta cada estudiante
-    $.ajax({
-      type: "POST",
-      async: false,
-      dataType: "json",
-      url: "listado_estudiantes_json.php",
-      data: {
-        id_jornada: $("#jornada").val(),
-        curso: $("#id_c").val(),
-        semana: $("#semana").val(),
-        periodo: $("#periodos").val(),
-        grado: $("#id_g").val(),
-        years: $("#years").val()
-      },
-      success: function (listado) {
-        //si se hizo la consulta arrojo la lista de estudiante
-        //console.log(listado.id_alumno);
-        //swal("Se ejecuto con exito");
-        // por cada alumno ejecuto este codigo
-        l = listado.id_alumno;
-      }
-    });
-
-    //  estructura de repeticion para buscar
-    // el cuadro de notas por cada estudiante
-    for (var ii = 0; ii < l.length; ii++) {
-      // salida por consola
-      //console.log('algoritmo para el alumno ' + ii + " codigo " + l[ii]);
-      // solicito un cuadro de dialogo para un estudiante
-      $.ajax({
-        type: "POST",
-        async: false,
-        url: "cuadro.php",
-        data: {
-          years: $("#years").val(),
-          jornada: $("#jornada").val(),
-          periodo: $("#periodos").val(),
-          id_g: $("#id_g").val(),
-          id_curso: $("#id_c").val(),
-          id_alumno: l[ii]
-        },
-
-        success: function (cuadro) {
-          $("#avance").append(cuadro);
-        },
-        error: function (xhr, status) {
-          swal('Disculpe, existió un problema' + status);
-          console.log(xhr);
-        }
-
-      });
-
+  const campos = [
+    { id: '#periodos', valor_vacio: '-1', mensaje: 'Por favor, seleccione un periodo.' },
+    { id: '#id_g', valor_vacio: '-1', mensaje: 'Por favor, seleccione un grado.' },
+    { id: '#id_ms', valor_vacio: '-1', mensaje: 'Por favor, seleccione una materia.' }
+  ];
+  for (const campo of campos) {
+    const valor = $(campo.id).val();
+    if (valor == null || valor === '' || valor == campo.valor_vacio) {
+      swal("Atención", campo.mensaje, "warning");
+      $(campo.id).css('background-color', 'lightcoral'); // Resaltar el campo
+      return; // Detiene la ejecución
     }
+  }
 
-    // Por cada estudiante se ejecuta la iguiente rutina
+  $("#avance").html("");
+  $("#tabla").html("");
+  loaderShow();
 
-    // se llama mediante ajax la
-    $('#loader').hide();
-  } // fin del else
-  $('#loader').hide();
+  $.ajax({
+    type: "POST",
+    url: "cuadro_notas.php",
+    dataType: "json",
+    data: {
+      years: $("#years").val(),
+      periodo: $("#periodos").val(),
+      jornada: $("#jornada").val(),
+      id_g: $("#id_g").val(),
+      id_curso: $("#id_c").val(),
+      id_materia: $("#id_ms").val()
+    },
+    success: function (respuesta) {
+      if (respuesta['status'] == 1) {
+        $("#avance").html(respuesta['html']);
+      } else {
+        swal('Cuadro de notas', respuesta['message'] || 'No se pudo generar el cuadro de notas', 'info');
+      }
+    },
+    error: function (xhr, status) {
+      swal('Disculpe, existió un problema al generar el cuadro de notas');
+      console.log(xhr);
+    },
+    complete: function () {
+      loaderHide();
+    }
+  });
 }
 
 function crear_pdf() {

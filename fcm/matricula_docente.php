@@ -107,13 +107,13 @@ where id_docente in (   select distinct id_docente from matricula_docente where 
             // consulta los docentes que tienen al menos una
             // matricula docente en el año solicitado, agrupando
             // para contar las clases asignadas a cada uno
-            $q = "SELECT ud.id_docente, ud.admin, ud.login, p.identificacion, p.nombres, p.apellidos,
+            $q = "SELECT ud.id_docente, ud.admin, ud.login, p.identificacion, p.nombres, p.apellidos, p.i_correo,
                          COUNT(md.id) AS clases
                   FROM matricula_docente md
                   INNER JOIN u_docentes ud ON ud.id_docente = md.id_docente
                   INNER JOIN personas p ON p.id_personas = ud.id_personas
                   WHERE md.`year` = ?
-                  GROUP BY ud.id_docente, ud.admin, ud.login, p.identificacion, p.nombres, p.apellidos
+                  GROUP BY ud.id_docente, ud.admin, ud.login, p.identificacion, p.nombres, p.apellidos, p.i_correo
                   ORDER BY p.apellidos, p.nombres";
 
             // preparo la consulta
@@ -140,6 +140,7 @@ where id_docente in (   select distinct id_docente from matricula_docente where 
                     'login'          => $a['login'],
                     'nombres'        => $a['nombres'],
                     'apellidos'      => $a['apellidos'],
+                    'i_correo'       => $a['i_correo'],
                     'admin'          => $a['admin'],
                     'clases'         => intval($a['clases'])
                 );

@@ -34,6 +34,7 @@ if ($valido) {
     $html = $html . "<div class='header-cell'>Nombres</div>";
     $html = $html . "<div class='header-cell'>Apellidos</div>";
     $html = $html . "<div class='header-cell'>D. de identidad</div>";
+    $html = $html . "<div class='header-cell'>Correo institucional</div>";
     $html = $html . "<div class='header-cell'>Clases asignadas</div>";
     $html = $html . "</div>";
     $html = $html . "<div class='table-body'>";
@@ -45,6 +46,8 @@ if ($valido) {
         $html = $html . "<div class='table-cell' data-label='Nombres'>" . htmlspecialchars(ucwords(strtolower($d['nombres']))) . "</div>";
         $html = $html . "<div class='table-cell' data-label='Apellidos'>" . htmlspecialchars(ucwords(strtolower($d['apellidos']))) . "</div>";
         $html = $html . "<div class='table-cell' data-label='D. Identidad'>" . htmlspecialchars($d['identificacion']) . "</div>";
+        // el correo puede ser largo: se permite partirlo para que no desborde la celda
+        $html = $html . "<div class='table-cell' data-label='Correo institucional' style='overflow-wrap:anywhere'>" . htmlspecialchars($d['i_correo'] ?? '') . "</div>";
         $html = $html . "<div class='table-cell' data-label='Clases'>" . $d['clases'] . "</div>";
         $html = $html . "</div>";
         $i++;
