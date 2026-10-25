@@ -402,7 +402,11 @@ class matricula extends curso
                 throw new InvalidArgumentException("No se ha seleccionado ningún año para la matrícula");
             }
 
-            $q = "SELECT id, id_alumno, id_grado, id_jornada, id_curso FROM matricula WHERE year = ?";
+            // se une con la tabla curso por id_curso para obtener el nombre del curso
+            $q = "SELECT m.id, m.id_alumno, m.id_grado, m.id_jornada, m.id_curso, c.curso
+                  FROM matricula m
+                  LEFT JOIN curso c ON c.id_curso = m.id_curso
+                  WHERE m.year = ?";
 
             $stmt = $this->_db->prepare($q);
 

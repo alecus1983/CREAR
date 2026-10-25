@@ -1623,7 +1623,7 @@ function aviso_year_matricula(year) {
   // getMonth() va de 0 (enero) a 11 (diciembre): agosto es 7
   if (parseInt(year, 10) === hoy.getFullYear() && hoy.getMonth() >= 7) {
     swal('Verifique el año',
-      'La matrícula corresponde al año en curso (' + year + ') y ya estamos en agosto o después. '
+      'Atención, la matrícula corresponde al año (' + year + ') y ya esta finalizando el año. '
       + 'Si la matrícula es para el próximo año lectivo, seleccione el año ' + (hoy.getFullYear() + 1) + '.',
       'warning');
   }

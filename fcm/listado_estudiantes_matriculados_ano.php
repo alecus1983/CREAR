@@ -35,7 +35,7 @@ if ($valido) {
     // filtro de busqueda: filtra las filas de la tabla por cualquier columna
     $html = $html . "<div class='input-group'>";
     $html = $html . "<span class='input-group-text'><i class='bi bi-search'></i></span>";
-    $html = $html . "<input type='search' id='filtro_matriculados' class='form-control' placeholder='Buscar por matr&iacute;cula, c&oacute;digo, nombre, documento, grado o jornada'>";
+    $html = $html . "<input type='search' id='filtro_matriculados' class='form-control' placeholder='Buscar por matr&iacute;cula, c&oacute;digo, nombre, documento, grado, curso o jornada'>";
     $html = $html . "</div>";
     $html = $html . "<small id='total_matriculados' class='text-muted'></small>";
     $html = $html . "</div>";
@@ -104,7 +104,8 @@ if ($valido) {
         $html = $html . $alumno->correo;
         $html = $html . "</td>";
         $html = $html . "<td>";
-        $html = $html . $nombres_grado[$id["id_grado"]];
+        // grado y curso unidos por un guion, sin espacios (ej. 11-A)
+        $html = $html . implode("-", array_filter([$nombres_grado[$id["id_grado"]], $id["curso"] ?? ""], "strlen"));
         $html = $html . "</td>";
         $html = $html . "<td>";
         $html = $html . $nombres_jornada[$id["id_jornada"]];

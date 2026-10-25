@@ -247,8 +247,13 @@ $list = $mt->get_matriculas_grado_jornada();
 // extraigo la columna de nombres
 $list = array_column($list, "id_alumno");
 
+// objeto de la clase curso para obtener el nombre del curso
+$cu = new curso();
+$cu->get_curso_por_id(intval($id_curso));
+
 // VARIABLES PARA GUARDAR LOS NOMBRES DE LOS ESTUDIANTES
-$nivel = $gr->grado;
+// grado y curso unidos por un guion (ej. 11-A)
+$nivel = implode("-", array_filter([$gr->grado, $cu->curso ?? ""], "strlen"));
 // se almacena el grado al que es promovido
 // para el   grado actual los estudiantes
 // de este grado
@@ -1335,5 +1340,6 @@ foreach ($list as $e) {
 
 
 
-$pdf->Output("boletin_" . $gr->grado . "_" . enc($jo->jornada) . "_" . date('d-m-Y__H_i_s') . ".pdf", "D");
+// el nombre del archivo lleva el grado y el curso (ej. boletin_11-A_mañana_...)
+$pdf->Output("boletin_" . $nivel . "_" . enc($jo->jornada) . "_" . date('d-m-Y__H_i_s') . ".pdf", "D");
 //$pdf->Output("boletin_.pdf");

@@ -25,7 +25,7 @@ class curso extends grados
         $c = $this->_db->query($q);
         if ($a = $c->fetch_array(MYSQLI_ASSOC)) {
             $this->id_curso = $a['id_curso'];
-            $this->id_curso = $a['curso'];
+            $this->curso = $a['curso'];
             $this->activo = $a['activo'];
         }
     }
