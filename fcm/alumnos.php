@@ -92,6 +92,8 @@ class alumnos extends personas
                     $insert_stmt->bind_param("i", $this->id_persona);
                     $insert_stmt->execute();
                     $this->id_alumno = $this->_db->insert_id; // Obtener el ID del nuevo alumno insertado
+                    // la persona queda con el rol estudiante (tabla persona_rol)
+                    (new rol())->sincronizar_rol($this->id_persona, 'estudiante');
 
                 }
             } else {

@@ -243,7 +243,9 @@ function gestionar_grados() {
  * @param {string} id - Selector CSS (ej. '#ac_grado') del elemento select a poblar.
  * @param {string|number} id_docente - ID del docente para filtrar los grados asociados.
  */
-function lista_grados(id_escolaridad, id, id_docente) {
+// todos: true para listar todos los grados de la escolaridad (matricula),
+// sin filtrar por los grados asignados al docente
+function lista_grados(id_escolaridad, id, id_docente, todos) {
 
     // solicito la lista de escolaridad
 
@@ -253,7 +255,8 @@ function lista_grados(id_escolaridad, id, id_docente) {
         url: "lista_grados.php",
         data: {
             id_docente: id_docente,
-            id_escolaridad: id_escolaridad
+            id_escolaridad: id_escolaridad,
+            todos: todos ? 1 : 0
         },
 
         success: function (respuesta) {

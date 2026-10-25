@@ -1,0 +1,349 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ------------------------------------------------------------------
+% Tutorial de usuario: registro y edicion de notas en la plataforma CREAR
+% Instituto Mundo Creativo
+% ------------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% iconos de la aplicacion: SVG de board.php y fc.php (Bootstrap Icons),
+% logo e iconos de imagenes/ y fcm/assets/images/icons/
+\graphicspath{{tutorial_notas_img/}}
+
+\definecolor{institucional}{RGB}{0,82,147}
+\definecolor{gris}{RGB}{90,90,90}
+
+\hypersetup{pdftitle={Tutorial de notas},
+            pdfauthor={Instituto Mundo Creativo}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.9cm]{logo}}
+\fancyhead[R]{\small\color{gris}Tutorial de notas}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{1.2cm}
+
+% icono pequeno junto al texto
+\newcommand{\icono}[1]{\raisebox{-0.25\height}{\includegraphics[height=1.3em]{#1}}}
+% boton de la plataforma
+\newcommand{\boton}[1]{\tcbox[on line, colback=institucional!8, colframe=institucional!60,
+  boxrule=0.4pt, arc=2pt, left=3pt, right=3pt, top=1pt, bottom=1pt]{\small\sffamily #1}}
+% casilla de nota tal como aparece en la plataforma: etiqueta + campo
+\newcommand{\casilla}[1]{\tcbox[on line, colback=gris!10, colframe=gris!50,
+  boxrule=0.4pt, arc=1pt, left=2pt, right=2pt, top=0pt, bottom=0pt]{\footnotesize\sffamily #1}}
+% boton de menu (tres lineas) de la barra superior
+\newcommand{\menu}{\tikz[baseline=-0.6ex]{\foreach \y in {-0.12,0,0.12}
+  \draw[line width=1.2pt, institucional] (0,\y) -- (0.32,\y);}}
+
+\newtcolorbox{consejo}{colback=institucional!5, colframe=institucional,
+  fonttitle=\bfseries, title={\icono{idea}\ Consejo}, arc=2pt}
+\newtcolorbox{atencion}{colback=orange!6, colframe=orange!70!black,
+  fonttitle=\bfseries, title={Atención}, arc=2pt}
+
+\title{\includegraphics[width=7cm]{logo}\\[1.2em]
+       \color{institucional}\textbf{Tutorial de notas}\\[0.3em]
+       \large\color{black}Plataforma CREAR}
+\author{Instituto Mundo Creativo}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\begin{center}
+\begin{minipage}{0.85\textwidth}
+\small Este tutorial explica cómo \textbf{registrar y editar las notas} de los
+estudiantes en la plataforma CREAR, y cómo cargar las \textbf{notas de
+recuperación}. Está pensado para los docentes. Los nombres de los ejemplos
+son ficticios.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% espacio entre parrafos (despues del indice, para que quepa en una pagina)
+\setlength{\parskip}{0.5em}
+
+\clearpage
+% ==================================================================
+\section{Antes de empezar}
+
+\subsection{Ingresar a la plataforma}
+
+Ingrese con su número de identificación y su contraseña, o con su cuenta
+\texttt{@imcreativo.edu.co} usando el botón:
+
+\begin{center}
+\boton{\icono{google}\ Iniciar con el correo institucional}
+\end{center}
+
+\subsection{Abrir el formulario de notas}
+
+En el \textbf{panel} encontrará:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{c l p{8.5cm}}
+\includegraphics[height=1.4cm]{file-bar-graph} & \textbf{Calificaciones} &
+  Registrar y editar las notas semanales. \\
+\includegraphics[height=1.4cm]{recycle} & \textbf{Recuperación} &
+  Cargar las notas de recuperación de un periodo. \\
+\end{tabular}
+\end{center}
+
+\subsection{¿Cómo se organiza el año?}
+
+El año lectivo tiene \textbf{4 periodos} de \textbf{8 semanas} cada uno:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c c c c}
+\toprule
+\textbf{Periodo 1} & \textbf{Periodo 2} & \textbf{Periodo 3} & \textbf{Periodo 4} \\
+\midrule
+semanas 1 a 8 & semanas 9 a 16 & semanas 17 a 24 & semanas 25 a 32 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En cada periodo, la semana 4 es \textbf{intermedia} (incluye quiz) y la semana 8
+es la \textbf{final} (incluye evaluación final, autoevaluación y logro). Ver la
+sección~\ref{sec:semanas}.
+
+% ==================================================================
+\section{La pantalla de calificaciones}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  % barra superior
+  \fill[black!85] (0,4.6) rectangle (12,5.2);
+  \node[white, anchor=west] at (0.2,4.9) {\textbf{INICIO}};
+  \node[anchor=west] at (1.6,4.9) {\color{white}\menu};
+  \node[white, anchor=east] at (11.8,4.9) {Nombre del docente $\blacktriangledown$};
+  % panel lateral
+  \fill[black!75] (0,0) rectangle (3,4.6);
+  \foreach \t [count=\i] in {Año, Periodo, Semana, Jornada, Escolaridad, Grado, Curso, Materia}
+     \node[white, anchor=west, font=\scriptsize] at (0.2,4.6-\i*0.52) {\t};
+  % contenido
+  \draw[institucional, rounded corners] (3.3,3.3) rectangle (11.8,4.4);
+  \node[anchor=west] at (3.5,4.1) {\icono{bar-chart}\ \textbf{estadísticas}};
+  \draw[institucional, rounded corners] (3.3,0.2) rectangle (11.8,3.1);
+  \node[anchor=west] at (3.5,2.8) {\textbf{notas}};
+  \node[anchor=west, font=\scriptsize, text width=5.2cm] at (3.5,1.6)
+     {Lista de estudiantes con las casillas de notas de la semana};
+  \draw[gris] (9,0.4) rectangle (11.6,2.6);
+  \node[font=\scriptsize, text width=2.4cm, align=center] at (10.3,1.5) {Códigos de logros (semana final)};
+  \node at (11.4,-0.25) {\includegraphics[height=0.6cm]{floppy2}};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}[itemsep=0.3em]
+  \item \textbf{INICIO} vuelve al panel. El botón \menu\ muestra u oculta el panel
+        lateral de filtros. Con su nombre, a la derecha, puede \emph{Salir}.
+  \item El \textbf{panel lateral} tiene los filtros que definen qué notas se registran.
+  \item La tarjeta \icono{bar-chart}\ \textbf{estadísticas} muestra el rendimiento del
+        estudiante que seleccione.
+  \item La tarjeta \textbf{notas} muestra la lista de estudiantes con sus casillas.
+  \item El botón \icono{floppy2}\ \textbf{guarda} las notas. Aparece al final de la lista
+        y también flotante en la esquina, para guardar sin desplazarse.
+\end{itemize}
+
+% ==================================================================
+\section{Registrar o editar las notas de una semana}
+
+\subsection{Paso 1: elegir los filtros}
+
+Seleccione en el panel lateral, en este orden:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Filtro} & \textbf{Qué seleccionar} \\
+\midrule
+Año         & El año lectivo. Para los docentes es el año actual y no se puede cambiar. \\
+Periodo     & Para los docentes aparece el \textbf{periodo activo}, definido por la institución. \\
+Semana      & Para los docentes aparece la \textbf{semana activa}. \\
+Jornada     & Mañana o tarde. \\
+Escolaridad & Preescolar, básica primaria, básica secundaria, técnico o cursos. \\
+Grado       & Solo aparecen los grados en los que usted tiene clases asignadas. \\
+Curso       & A o B. \\
+Materia     & Solo aparecen las materias que usted dicta en ese grado. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Al elegir la materia se carga la lista de estudiantes con sus casillas.
+
+\begin{atencion}
+Si al entrar aparece el mensaje \emph{No hay periodo cargado}, la institución aún
+no ha habilitado el periodo actual. Comuníquese con la coordinación.
+\end{atencion}
+
+\needspace{10\baselineskip}
+\subsection{Paso 2: escribir las notas}\label{sec:semanas}
+
+Cada estudiante aparece con su código y su nombre, seguido de las casillas de la
+semana. Las casillas dependen del tipo de semana:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{p{3.2cm} X}
+\toprule
+\textbf{Semana} & \textbf{Casillas} \\
+\midrule
+\textbf{Normal} \newline (1, 2, 3, 5, 6, 7 de cada periodo) &
+  \casilla{evaluación de proceso} \casilla{actividad} \casilla{taller} \casilla{tarea}
+  \casilla{presentación personal} \casilla{actitud} \casilla{asistencia} \\
+\textbf{Intermedia} \newline (semanas 4, 12, 20 y 28) &
+  Las mismas de la semana normal, más \casilla{quiz} \\
+\textbf{Final} \newline (semanas 8, 16, 24 y 32) &
+  \casilla{presentación personal} \casilla{actitud} \casilla{asistencia}
+  \casilla{evaluación final} \casilla{auto evaluación} \casilla{logro} \\
+\midrule
+\textbf{Preescolar} & \casilla{nota} \casilla{logro 1} \casilla{logro 2} \casilla{logro 3} \\
+\textbf{Disciplina} & \casilla{nota} y, en la semana final, \casilla{logro} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}[itemsep=0.3em]
+  \item Las notas van de \textbf{0.0 a 5.0}, con un decimal (por ejemplo \texttt{4.5}).
+  \item Si una casilla ya tiene nota, puede \textbf{corregirla} escribiendo encima:
+        así se editan las notas ya registradas.
+  \item Deje en blanco las casillas sin nota.
+  \item En la \textbf{semana final}, la casilla \casilla{logro} recibe el
+        \textbf{código} del logro. La tabla de la derecha muestra los códigos y la
+        descripción de los logros de la materia.
+\end{itemize}
+
+\begin{consejo}
+Pulse el \textbf{código} de un estudiante para ver su rendimiento del periodo en la
+tarjeta \icono{bar-chart}\ \textbf{estadísticas}, en la parte superior.
+\end{consejo}
+
+\subsection{Paso 3: guardar}
+
+Pulse el botón \icono{floppy2}\ y confirme con \boton{insertar}. La plataforma
+responde con uno de estos mensajes:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Mensaje} & \textbf{Significado} \\
+\midrule
+\emph{Notas registradas} & Muestra cuántas notas se \textbf{agregaron} y cuántas se \textbf{actualizaron}. \\
+\emph{Sin cambios} & No había notas nuevas ni modificadas. \\
+\emph{Revise los datos} & Hay notas mayores que 5: se marcan en rojo y \textbf{no se guarda nada} hasta corregirlas. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{atencion}
+Guarde \textbf{antes} de cambiar la semana, la materia o el curso: al cambiar un
+filtro la lista se vuelve a cargar y se pierden las notas escritas que no se
+hayan guardado.
+\end{atencion}
+
+% ==================================================================
+\needspace{12\baselineskip}
+\section{¿Cómo se calcula la nota del periodo?}
+
+La plataforma calcula sola la nota de cada periodo: cada nota semanal se
+multiplica por el peso de su tipo y se suman todas. Usted solo registra las notas
+semanales.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c l c}
+\toprule
+\textbf{Tipo de nota} & \textbf{Peso} & \textbf{Tipo de nota} & \textbf{Peso} \\
+\midrule
+evaluación de proceso & 2.5\,\% & asistencia      & 1.0\,\% \\
+actividad             & 1.7\,\% & quiz            & 8.0\,\% \\
+taller                & 1.7\,\% & evaluación final & 9.5\,\% \\
+tarea                 & 1.7\,\% & auto evaluación & 5.3\,\% \\
+presentación personal & 1.0\,\% &                 &         \\
+actitud               & 1.0\,\% &                 &         \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El peso se aplica cada vez que la nota aparece en el periodo. Por eso el quiz
+(semana intermedia), la evaluación final y la autoevaluación (semana final)
+influyen mucho más que una nota semanal. La materia \textbf{disciplina} tiene una
+sola nota por periodo.
+
+% ==================================================================
+\needspace{12\baselineskip}
+\section{Notas de recuperación}
+
+\begin{enumerate}[itemsep=0.4em]
+  \item En el panel pulse \icono{recycle}\ \textbf{Recuperación}.
+  \item Elija los mismos filtros: año, periodo, semana, jornada, escolaridad, grado,
+        curso y materia.
+  \item La lista muestra las recuperaciones cargadas para los estudiantes. En cada
+        uno escriba la \casilla{nota} de recuperación (0.0 a 5.0) y el código del
+        \casilla{logro}.
+  \item Pulse \icono{floppy2}\ y confirme \emph{INSERTAR NOTAS RECUPERACION}.
+\end{enumerate}
+
+\begin{consejo}
+La recuperación \textbf{no baja la nota}: en el boletín y en el cuadro de notas se
+toma la mayor entre la nota del periodo y la de recuperación. En el cuadro de notas,
+las notas que salen de la recuperación se marcan con \textbf{(R)}.
+\end{consejo}
+
+% ==================================================================
+\section{Preguntas frecuentes}
+
+\begin{description}[style=nextline, itemsep=0.6em]
+  \item[No aparece el grado o la materia que dicto.]
+    Solo se listan los grados y materias que tiene asignados en el año. Si falta
+    alguno, solicite a un administrador que se lo asigne en \emph{Asignar Clases}.
+
+  \item[No puedo elegir otro periodo o semana.]
+    Los docentes registran notas en el periodo y la semana activos que define la
+    institución. Para corregir notas de semanas anteriores, comuníquese con la
+    coordinación.
+
+  \item[Escribí las notas y desaparecieron.]
+    Se cambió un filtro antes de guardar. Escríbalas de nuevo y pulse
+    \icono{floppy2}\ antes de cambiar de semana, curso o materia.
+
+  \item[El mensaje dice \emph{Revise los datos}.]
+    Alguna nota es mayor que 5. Las casillas con error aparecen en rojo: corríjalas
+    y vuelva a guardar.
+
+  \item[¿Dónde veo cómo va un estudiante?]
+    Pulse su código en la lista: el rendimiento aparece en
+    \icono{bar-chart}\ \textbf{estadísticas}.
+\end{description}
+
+\vfill
+\begin{center}
+\small\color{gris}
+Iconos: Bootstrap Icons (MIT) incluidos en la plataforma CREAR y recursos gráficos de la institución.
+\end{center}
+
+\end{document}

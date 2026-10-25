@@ -34,7 +34,13 @@ if ($valido){
 // selecciono un listado de grados
 // que un docente $id tiene matriculados
 // en una escolaridad $id_escolaridad
-$lista = $e->lista_escolaridad($id_escolaridad, $id_docente, $year);
+// en la matricula (todos = 1) se listan todos los grados de la escolaridad;
+// en los demas casos, los grados que el docente tiene asignados
+if (($_POST["todos"] ?? "") === "1") {
+    $lista = $e->lista_grados_escolaridad($id_escolaridad);
+} else {
+    $lista = $e->lista_escolaridad($id_escolaridad, $id_docente, $year);
+}
 
 // si obtengo un listado entonces
  if (isset($lista)) {

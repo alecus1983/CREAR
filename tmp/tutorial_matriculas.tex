@@ -1,0 +1,415 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ------------------------------------------------------------------
+% Tutorial de usuario: matriculas en la plataforma CREAR
+% Instituto Mundo Creativo
+% ------------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% iconos de la aplicacion: Bootstrap Icons 1.13.1 (los mismos que carga la
+% plataforma), logo e iconos de imagenes/ y fcm/assets/images/icons/
+\graphicspath{{tutorial_matriculas_img/}}
+
+\definecolor{institucional}{RGB}{0,82,147}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{exito}{RGB}{25,135,84}
+
+\hypersetup{pdftitle={Tutorial de matrículas},
+            pdfauthor={Instituto Mundo Creativo}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.9cm]{logo}}
+\fancyhead[R]{\small\color{gris}Tutorial de matrículas}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{1.2cm}
+
+% icono pequeno junto al texto
+\newcommand{\icono}[1]{\raisebox{-0.25\height}{\includegraphics[height=1.3em]{#1}}}
+% boton de la plataforma
+\newcommand{\boton}[1]{\tcbox[on line, colback=institucional!8, colframe=institucional!60,
+  boxrule=0.4pt, arc=2pt, left=3pt, right=3pt, top=1pt, bottom=1pt]{\small\sffamily #1}}
+% paso numerado de la barra superior
+\newcommand{\paso}[1]{\tcbox[on line, colback=institucional, colupper=white, boxrule=0pt,
+  arc=6pt, left=3pt, right=3pt, top=0pt, bottom=0pt]{\small\bfseries #1}}
+
+\newtcolorbox{consejo}{colback=institucional!5, colframe=institucional,
+  fonttitle=\bfseries, title={\icono{idea}\ Consejo}, arc=2pt}
+\newtcolorbox{atencion}{colback=orange!6, colframe=orange!70!black,
+  fonttitle=\bfseries, title={Atención}, arc=2pt}
+
+\title{\includegraphics[width=7cm]{logo}\\[1.2em]
+       \color{institucional}\textbf{Tutorial de matrículas}\\[0.3em]
+       \large\color{black}Plataforma CREAR}
+\author{Instituto Mundo Creativo}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\begin{center}
+\begin{minipage}{0.85\textwidth}
+\small Este tutorial explica cómo \textbf{matricular} a un estudiante y cómo
+\textbf{editar} una matrícula existente en la plataforma CREAR. Está pensado para
+el personal administrativo y los administradores. Los nombres de los ejemplos
+son ficticios.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% espacio entre parrafos para separar los pasos (despues del indice, para que quepa en una pagina)
+\setlength{\parskip}{0.5em}
+
+% ==================================================================
+\section{Antes de empezar}
+
+\subsection{¿Quién puede matricular?}
+
+Solo las personas con rol \textbf{administrativo} o \textbf{administrador}. Si su
+cuenta no tiene ninguno de esos roles, los íconos de matrícula no aparecen en el
+panel. En ese caso, solicite el permiso a un administrador.
+
+\subsection{Ingresar a la plataforma}
+
+Ingrese con su número de identificación y su contraseña, o con su cuenta
+\texttt{@imcreativo.edu.co} usando el botón:
+
+\begin{center}
+\boton{\icono{google}\ Iniciar con el correo institucional}
+\end{center}
+
+Si olvidó la contraseña, use el enlace \emph{¿Olvidó su contraseña?} de la
+página de inicio.
+
+\subsection{Abrir la gestión de matrículas}
+
+En el \textbf{panel} encontrará dos íconos:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{c l p{8.5cm}}
+\includegraphics[height=1.4cm]{bookmark-plus-fill} & \textbf{Agregar matrícula} &
+  Matricular a un estudiante nuevo o antiguo. \\
+\includegraphics[height=1.4cm]{bookmark-plus} & \textbf{Editar matrícula} &
+  Corregir los datos de una matrícula ya realizada. \\
+\end{tabular}
+\end{center}
+
+Los administradores también pueden entrar desde el panel de
+\emph{Administración}, en el menú \emph{Matricular Alumno} o
+\emph{Editar matricula alumno}.
+
+\subsection{La pantalla de matrículas}
+
+En la parte superior de la pantalla hay una barra con:
+
+\begin{itemize}[itemsep=0.3em]
+  \item \boton{\icono{arrow-left-circle}\ Panel}: vuelve al panel principal.
+  \item \boton{\icono{bookmark-plus-fill}\ Agregar matrícula} y
+        \boton{\icono{bookmark-plus}\ Editar matrícula}: cambian entre las dos tareas.
+  \item \textbf{Año}: el año lectivo de la matrícula. \textbf{Revíselo siempre antes
+        de matricular}: la matrícula queda guardada en el año seleccionado.
+\end{itemize}
+
+\begin{atencion}
+Si matricula en el \textbf{año en curso} y la fecha es de \textbf{agosto en adelante},
+la plataforma muestra el aviso \emph{Verifique el año}. A esa altura del año,
+lo habitual es matricular para el año lectivo siguiente: cambie el año en la
+barra superior si es el caso.
+\end{atencion}
+
+Cada formulario muestra arriba una barra con los pasos
+\paso{1}\,\paso{2}\,\paso{3}\,\dots\ El paso actual aparece resaltado. Para
+avanzar y retroceder use los botones \boton{siguiente} y \boton{atras}
+que aparecen al final de cada paso.
+
+% ==================================================================
+\section{Matricular a un estudiante}
+
+\subsection{Recorrido general}
+
+La matrícula tiene cuatro partes. El diagrama muestra el orden:
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    bloque/.style={rectangle, rounded corners, draw=institucional, fill=institucional!6,
+                   text width=11cm, align=left, minimum height=0.9cm, font=\small,
+                   inner sep=6pt},
+    flecha/.style={-{Stealth[length=2.5mm]}, thick, institucional}]
+  \node[bloque] (a) {\textbf{Pasos 1 a 4 -- El estudiante}\\
+     ¿Es nuevo o ya está registrado? Se crea o se busca y se selecciona.};
+  \node[bloque, below=of a] (b) {\textbf{Pasos 5 a 8 -- Datos del estudiante}\\
+     Dirección, datos académicos, afiliaciones y antecedentes.};
+  \node[bloque, below=of b] (c) {\textbf{Pasos 9 a 20 -- Familia}\\
+     Padre, madre y acudiente: nuevo, registrado u omitir.};
+  \node[bloque, below=of c] (d) {\textbf{Pasos 21 y 22 -- Resumen y matrícula}\\
+     Se revisan los datos, se genera la matrícula y se imprime el comprobante.};
+  \draw[flecha] (a) -- (b);
+  \draw[flecha] (b) -- (c);
+  \draw[flecha] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+
+% ------------------------------------------------------------------
+\subsection{Pasos 1 a 4: el estudiante}
+
+\paso{1} \textbf{Tipo de estudiante.} Elija una opción:
+
+\begin{itemize}
+  \item \textbf{nuevo}: la persona nunca ha sido registrada en la plataforma (va al paso 2).
+  \item \textbf{registrado (antiguo)}: la persona ya existe, por ejemplo porque
+        estudió el año anterior (va al paso 3).
+\end{itemize}
+
+\begin{consejo}
+Si no está seguro, elija \textbf{registrado} y búsquelo primero. Así evita crear
+a la misma persona dos veces.
+\end{consejo}
+
+\paso{2} \textbf{Estudiante nuevo.} Diligencie los datos personales: nombres,
+apellidos, tipo y número de identificación, lugar de expedición, sexo, correos,
+celular, teléfono, fecha y municipio de nacimiento. Luego pulse \boton{agregar}.
+
+\begin{itemize}[itemsep=0.2em]
+  \item Al salir del campo de identificación, la plataforma avisa si ya existe una
+        persona con ese documento.
+  \item Al completar el nombre y el apellido, el campo \textbf{correo institucional} se
+        llena con un \textbf{correo sugerido}, según el instructivo de correos
+        (por ejemplo \texttt{maria.gomez@imcreativo.edu.co}). Verifique en Google
+        Workspace que la cuenta exista antes de dejarlo.
+\end{itemize}
+
+\paso{3} \textbf{Estudiante antiguo.} Escriba parte del nombre, del apellido o del
+número de identificación. Los resultados aparecen debajo mientras escribe. En la fila
+del estudiante pulse \boton{seleccionar}; con \boton{actualizar} puede corregir
+antes sus datos personales.
+
+\paso{4} \textbf{Selección del estudiante.} La plataforma confirma la persona
+seleccionada con su nombre, código e identificación. Pulse \boton{siguiente}.
+
+\begin{atencion}
+Un estudiante solo puede tener \textbf{una matrícula por año}. Si ya está
+matriculado en el año seleccionado, la plataforma muestra el aviso
+\emph{Matrícula duplicada} y no permite continuar. Para corregir esa matrícula use
+\icono{bookmark-plus}\ \textbf{Editar matrícula} (sección~\ref{sec:editar}).
+\end{atencion}
+
+% ------------------------------------------------------------------
+\subsection{Pasos 5 a 8: datos del estudiante}
+
+\paso{5} \textbf{Dirección de residencia.} Dirección, barrio, estrato, zona
+(urbana o rural) y el equipo tecnológico con el que cuenta para la comunicación
+virtual (celular, tablet o computador).
+
+\paso{6} \textbf{Datos académicos.} Este paso define dónde queda matriculado el estudiante:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Campo} & \textbf{Qué seleccionar} \\
+\midrule
+Jornada      & Mañana o tarde. \\
+Escolaridad  & Preescolar, básica primaria, básica secundaria, técnico o cursos. \\
+Grado        & Se carga según la escolaridad elegida. \\
+Curso        & A, B, C o D. \\
+Modalidad    & Presencial, virtual, por ciclos o híbrida. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Si el estudiante \textbf{proviene de otra institución}, marque esa casilla. Se
+habilitan los campos: nombre de la institución, tipo (público, privado o ICBF),
+situación académica (aprobó, reprobó, desertó o se trasladó), municipio de la
+institución, fecha de retiro y motivo de retiro. El nombre, el tipo, la situación y
+el municipio son obligatorios.
+
+\paso{7} \textbf{Afiliaciones.} Sisbén, con quién vive, Renta Ciudadana, régimen
+de salud, EPS, IPS, tipo de sangre y RH, etnia, condición de víctima del conflicto,
+discapacidad y capacidades excepcionales.
+
+\paso{8} \textbf{Antecedentes patológicos.} Médicos, quirúrgicos, tóxicos,
+psiquiátricos, psicológicos y de morbilidad. Deje en blanco los que no apliquen.
+
+% ------------------------------------------------------------------
+\needspace{12\baselineskip}
+\subsection{Pasos 9 a 20: la familia}
+
+Para el \textbf{padre} (pasos 9 a 12) y la \textbf{madre} (pasos 13 a 16) se elige
+una de tres opciones:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Opción} & \textbf{Cuándo usarla} \\
+\midrule
+nuevo / nueva        & La persona no está registrada: se diligencian sus datos y se pulsa \boton{agregar}. \\
+registrado / registrada & Ya existe (por ejemplo, tiene otro hijo en la institución): se busca y se pulsa \boton{seleccionar}. \\
+omitir               & No se registrará padre o madre para este estudiante. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Para el \textbf{acudiente} (pasos 17 a 20) las opciones son \textbf{padre} o
+\textbf{madre} (usa a la persona elegida antes), \textbf{nuevo} u
+\textbf{otro registrado}.
+
+\begin{consejo}
+A los padres, madres y acudientes no se les sugiere correo institucional: el campo
+queda vacío para escribir uno si hace falta.
+\end{consejo}
+
+% ------------------------------------------------------------------
+\subsection{Pasos 21 y 22: resumen y matrícula}
+
+\paso{21} \textbf{Resumen.} Revise todos los datos del estudiante, el padre, la madre
+y el acudiente. Si algo está mal, vuelva con \boton{atras} o con la barra de pasos.
+Cuando todo esté correcto pulse \boton{finalizar}.
+
+\paso{22} \textbf{Matrícula.} La plataforma pregunta \emph{¿Está seguro que desea
+generar la matrícula?}. Pulse \boton{generar}:
+
+\begin{enumerate}[itemsep=0.2em]
+  \item Se guarda la matrícula.
+  \item Se abre en una pestaña nueva el \textbf{comprobante de matrícula} en PDF.
+  \item Aparecen los botones \boton{Nueva Matrícula}, para matricular a otro
+        estudiante, y \boton{Ver PDF Matrícula}, para abrir de nuevo el comprobante.
+\end{enumerate}
+
+\begin{atencion}
+Si el navegador bloquea la pestaña del PDF, permita las ventanas emergentes para
+la plataforma y pulse \boton{Ver PDF Matrícula}.
+\end{atencion}
+
+% ==================================================================
+\needspace{14\baselineskip}
+\section{Editar una matrícula}\label{sec:editar}
+
+\subsection{Encontrar la matrícula}
+
+Pulse \icono{bookmark-plus}\ \textbf{Editar matrícula}. Aparece el listado de los
+estudiantes matriculados en el \textbf{año seleccionado}, con estas columnas:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l l l l l l l l}
+\toprule
+Matrícula & Código & Nombres & D. de identidad & Correo & Grado & Jornada & Editar & Ver \\
+\midrule
+3570 & 1480 & Maria Gomez Rios & 1000000001 & \dots & 8-A & mañana & \boton{Editar} & \boton{Ver} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use el buscador \icono{search} de la parte superior: filtra las filas mientras
+escribe, por matrícula, código, nombre, documento, grado o jornada. Por ejemplo,
+escriba \texttt{8-A} para ver solo ese grado y curso. Debajo se muestra cuántos
+estudiantes coinciden.
+
+\begin{itemize}[itemsep=0.2em]
+  \item \boton{Ver} abre el comprobante PDF de esa matrícula.
+  \item \boton{Editar} abre la edición de esa matrícula.
+\end{itemize}
+
+\subsection{Pasos de la edición}
+
+La edición recorre los mismos datos que la matrícula, ya diligenciados:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Paso} & \textbf{Qué se puede cambiar} \\
+\midrule
+1   & Dirección de residencia. \\
+2   & Datos académicos: jornada, escolaridad, grado, curso, modalidad e institución de procedencia. \\
+3 y 4 & Afiliaciones y antecedentes patológicos. \\
+5 a 8   & Padre. \\
+9 a 12  & Madre. \\
+13 a 16 & Acudiente. \\
+17 y 18 & Resumen y confirmación. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+En los pasos del padre, la madre y el acudiente aparece una opción adicional,
+\textbf{igual}, que conserva a la persona que ya tiene la matrícula y salta al
+siguiente bloque. Es la opción más rápida cuando solo se corrigen otros datos.
+
+Al final pulse \boton{finalizar} y confirme con \boton{generar}. Cuando se guarde
+la información aparece el botón \boton{Ver PDF Matrícula} para revisar el
+comprobante actualizado.
+
+% ==================================================================
+\needspace{12\baselineskip}
+\section{El comprobante de matrícula}
+
+El PDF contiene:
+
+\begin{itemize}[itemsep=0.2em]
+  \item En el encabezado, el número de matrícula y la fecha.
+  \item \textbf{Datos de la matrícula}: junto al título, el \textbf{año} lectivo y la
+        \textbf{modalidad}. Debajo, los datos personales del estudiante y, si
+        proviene de otra institución, el nombre, el tipo, la situación académica,
+        el municipio, la fecha y el motivo de retiro.
+  \item Información socioeconómica, afiliaciones y antecedentes.
+  \item Datos del padre, la madre y, si es otra persona, del acudiente.
+\end{itemize}
+
+% ==================================================================
+\section{Preguntas frecuentes}
+
+\begin{description}[style=nextline, itemsep=0.6em]
+  \item[El estudiante aparece como \emph{Matrícula duplicada}.]
+    Ya tiene una matrícula en el año seleccionado. Revise que el año de la barra
+    superior sea el correcto. Si lo es, corrija la matrícula existente con
+    \icono{bookmark-plus}\ \textbf{Editar matrícula}.
+
+  \item[No aparece el grado que necesito.]
+    Primero elija la \textbf{escolaridad}: los grados se cargan según la escolaridad
+    seleccionada.
+
+  \item[El listado de \emph{Editar matrícula} está vacío.]
+    Revise el año de la barra superior: el listado muestra solo las matrículas de
+    ese año.
+
+  \item[¿El correo sugerido ya está creado en Google?]
+    No necesariamente. La plataforma solo comprueba que no lo tenga otra persona
+    registrada; la cuenta debe crearse o verificarse en Google Workspace.
+
+  \item[No veo los íconos de matrícula en el panel.]
+    Su cuenta no tiene el rol administrativo ni administrador. Solicítelo a un
+    administrador.
+\end{description}
+
+\vfill
+\begin{center}
+\small\color{gris}
+Iconos: Bootstrap Icons (MIT) y recursos gráficos de la plataforma CREAR.
+\end{center}
+
+\end{document}

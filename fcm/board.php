@@ -17,6 +17,30 @@ $d->get_persona_por_id($usuario);
 $id = $d->id_persona;
 $admin = $d->is_admin($usuario);
 $ano = date('Y');
+// agregar y editar matriculas: solo para los roles administrativo y administrador.
+// Si la clase rol o sus tablas aun no existen (despliegue incompleto), el panel
+// carga igual y los iconos de matricula solo se muestran a los administradores
+$puede_matricular = (bool) $admin;
+if (!$puede_matricular && class_exists('rol')) {
+    try {
+        $puede_matricular = (new rol())->tiene_rol($usuario, ['administrativo', 'administrador']);
+    } catch (Throwable $e) {
+        error_log("board.php: no se pudieron consultar los roles: " . $e->getMessage());
+    }
+}
+// registro extraordinario de notas (fc_red.php): los administradores y administrativos
+// siempre pueden entrar; los docentes solo hasta la fecha de la tabla limite
+$extra_habilitado = $puede_matricular;
+$extra_fecha = '';
+if (!$extra_habilitado && class_exists('limite')) {
+    try {
+        $lim = new limite();
+        $extra_habilitado = $lim->vigente();
+        $extra_fecha = $lim->fecha_texto();
+    } catch (Throwable $e) {
+        error_log("board.php: no se pudo consultar la tabla limite: " . $e->getMessage());
+    }
+}
 //echo var_dump($d);
 
 //echo $d->nombres." admin : ".$admin ;
@@ -38,6 +62,7 @@ $ano = date('Y');
 	<script src="./js/jquery-3.5.1.min.js"></script>
 	<script src="./js/ajax.js"></script>
 	<link rel="stylesheet" href="estilos.css" type="text/css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
 	<style>
 	 input[type=number]::-webkit-inner-spin-button,
@@ -139,6 +164,13 @@ $ano = date('Y');
 		    <i class="nombres" > <?php echo ucwords(strtolower($d->nombres)) . " " . ucwords(strtolower($d->apellidos)); ?></i>            </a>
 	    </div>
 
+	    <?php if (($_GET['limite'] ?? '') === 'vencido') { ?>
+	    <script>
+		swal('Registro extraordinario cerrado',
+		     'La fecha límite para registrar notas en el formulario extra ya pasó.', 'info');
+	    </script>
+	    <?php } ?>
+
 	    <!-- primera fila -->
 	    <div class="row align-items-center  row-board" >
 		<div class="col-md-1 col-lg-2"></div>
@@ -168,12 +200,23 @@ $ano = date('Y');
 	    <div class="row align-items-center  row-board" >
 		<div class="col-md-1 col-lg-2"></div>
 		<div class="col-md-1 col-lg-2 align-items-center">
+		    <?php if ($extra_habilitado) { ?>
 		    <a href="fc_red.php" class="d-flex justify-content-center">
+		    <?php } else { ?>
+		    <!-- la fecha limite ya paso: icono inhabilitado -->
+		    <span class="d-flex justify-content-center" style="opacity: 0.35; cursor: not-allowed;"
+			title="El registro extraordinario de notas cerró<?php echo $extra_fecha ? ' el ' . $extra_fecha : ''; ?>">
+		    <?php } ?>
 			<svg xmlns="http://www.w3.org/2000/svg" width="5em" height="5em" fill="currentColor" class="bi bi-file-bar-graph-fill" viewBox="0 0 16 16">
 			    <path d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm-2 11.5v-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-2.5.5a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1zm-3 0a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-1z"/>
 			</svg>
+		    <?php if ($extra_habilitado) { ?>
 		    </a>
 		    <a href="fc_red.php" class="d-flex justify-content-center">Extra</a>
+		    <?php } else { ?>
+		    </span>
+		    <span class="d-flex justify-content-center text-muted">Extra (cerrado)</span>
+		    <?php } ?>
 		</div>
 
 		<div class="col-md-1 col-lg-2">
@@ -186,6 +229,27 @@ $ano = date('Y');
 		</div>
 		<div class="col-md-1 col-lg-2"></div>
 	    </div>
+
+	    <?php if ($puede_matricular) { ?>
+	    <!-- fila de matriculas: solo roles administrativo y administrador -->
+	    <div class="row align-items-center  row-board" >
+		<div class="col-md-1 col-lg-2"></div>
+		<div class="col-md-1 col-lg-2 align-items-center">
+		    <a href="matriculas.php?accion=nueva" class="d-flex justify-content-center">
+			<i class="bi bi-bookmark-plus-fill" style="font-size: 5em; line-height: 1;"></i>
+		    </a>
+		    <a href="matriculas.php?accion=nueva" class="d-flex justify-content-center">Agregar matrícula</a>
+		</div>
+
+		<div class="col-md-1 col-lg-2">
+		    <a href="matriculas.php?accion=editar" class="d-flex justify-content-center">
+			<i class="bi bi-bookmark-plus" style="font-size: 5em; line-height: 1;"></i>
+		    </a>
+		    <a href="matriculas.php?accion=editar" class="d-flex justify-content-center">Editar matrícula</a>
+		</div>
+		<div class="col-md-1 col-lg-2"></div>
+	    </div>
+	    <?php } ?>
 
 	    <!-- tercera fila -->
 	    <div class="row align-items-center">

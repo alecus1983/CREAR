@@ -98,6 +98,17 @@ if ($valido) {
         // agrego la persona
         if ($p->add()) {
             $respuesta['status'] = "1";
+
+            // roles de la persona (una persona puede tener varios), si se enviaron
+            if (!empty($_POST['roles']) && is_array($_POST['roles'])) {
+                $ro = new rol();
+                $ro->agregar_roles_persona($p->id_persona, $_POST['roles']);
+
+                // si se marco el rol docente, se da de alta como docente (u_docentes)
+                if (in_array($ro->id_rol_por_nombre('docente'), array_map('intval', $_POST['roles']), true)) {
+                    $respuesta['id_docente'] = (new u_docentes())->add_docente($p->id_persona);
+                }
+            }
             // los valores insertados
             $respuesta['id_persona'] = $p->id_persona;
             $respuesta['nombres'] = $nombres;

@@ -440,6 +440,144 @@ class personas extends imcrea
 
 
     /**
+     * Verifica si un correo institucional ya está asignado a alguna persona.
+     *
+     * @param string $i_correo El correo institucional a comprobar.
+     * @return bool True si ya existe, false si no.
+     */
+    public function existe_i_correo(string $i_correo): bool
+    {
+        try {
+            $q = "SELECT COUNT(*) FROM personas WHERE LOWER(TRIM(i_correo)) = ?";
+            $stmt = $this->_db->prepare($q);
+
+            if ($stmt === false) {
+                throw new Exception("Error al preparar la consulta existe_i_correo: " . $this->_db->error);
+            }
+
+            $i_correo = strtolower(trim($i_correo));
+            $stmt->bind_param("s", $i_correo);
+            $stmt->execute();
+            $count = 0;
+            $stmt->bind_result($count);
+            $stmt->fetch();
+            $stmt->close();
+
+            return $count > 0;
+        } catch (Exception $e) {
+            error_log("Error en existe_i_correo: " . $e->getMessage());
+            // ante la duda se considera ocupado, para no sugerir un correo repetido
+            return true;
+        }
+    }
+
+
+    /**
+     * Busca las personas que tienen un correo institucional.
+     *
+     * @param string $i_correo Correo institucional.
+     * @return array Códigos de las personas con ese correo (normalmente una sola).
+     */
+    public function get_ids_por_i_correo(string $i_correo): array
+    {
+        $i_correo = strtolower(trim($i_correo));
+        if ($i_correo === '') {
+            return [];
+        }
+        $stmt = $this->_db->prepare("SELECT id_personas FROM personas WHERE LOWER(TRIM(i_correo)) = ?");
+        $stmt->bind_param("s", $i_correo);
+        $stmt->execute();
+        $ids = array_map('intval', array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), 'id_personas'));
+        $stmt->close();
+        return $ids;
+    }
+
+
+    /**
+     * Normaliza un nombre o apellido para el correo institucional y lo separa en palabras:
+     * minúsculas, sin tildes, ñ como n, sin partículas (de, del, la, las, los, y),
+     * los apellidos con guion quedan unidos y solo se conservan letras.
+     *
+     * @param string $texto Nombres o apellidos tal como se digitaron.
+     * @return array Palabras normalizadas (ej. "María José" -> ["maria", "jose"]).
+     */
+    public static function palabras_correo(string $texto): array
+    {
+        $texto = mb_strtolower(trim($texto), 'UTF-8');
+        $texto = strtr($texto, [
+            'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u',
+            'à' => 'a', 'è' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u',
+            'ä' => 'a', 'ë' => 'e', 'ï' => 'i', 'ö' => 'o', 'ü' => 'u',
+            'ñ' => 'n', 'ç' => 'c'
+        ]);
+
+        $particulas = ['de', 'del', 'la', 'las', 'los', 'y'];
+        $palabras = [];
+        foreach (preg_split('/\s+/', $texto, -1, PREG_SPLIT_NO_EMPTY) as $p) {
+            // se eliminan guiones, puntos y demas simbolos (Pérez-Gómez -> perezgomez)
+            $p = preg_replace('/[^a-z]/', '', $p);
+            if ($p !== '' && !in_array($p, $particulas, true)) {
+                $palabras[] = $p;
+            }
+        }
+        return $palabras;
+    }
+
+
+    /**
+     * Sugiere un correo institucional libre según el instructivo de correos:
+     *   1. primernombre.primerapellido
+     *   2. si existe: + las 2 primeras letras del segundo apellido
+     *      (o del segundo nombre, si no tiene segundo apellido)
+     *   3. si no tiene segundo apellido ni segundo nombre: + número consecutivo desde 2
+     * Si el correo de la regla 2 también existe se agrega un número consecutivo
+     * (regla complementaria, pendiente de aprobación).
+     *
+     * Solo se verifica contra personas.i_correo; no consulta Google Workspace.
+     *
+     * @param string $nombres   Nombres de la persona.
+     * @param string $apellidos Apellidos de la persona.
+     * @return array|null ['correo' => ..., 'regla' => ...] o null si faltan nombre o apellido.
+     */
+    public function sugerir_i_correo(string $nombres, string $apellidos): ?array
+    {
+        $dominio = '@imcreativo.edu.co';
+        $n = self::palabras_correo($nombres);
+        $a = self::palabras_correo($apellidos);
+
+        if (empty($n) || empty($a)) {
+            return null;
+        }
+
+        // regla 1
+        $base = $n[0] . '.' . $a[0];
+        if (!$this->existe_i_correo($base . $dominio)) {
+            return ['correo' => $base . $dominio, 'regla' => '1'];
+        }
+
+        // regla 2: segundo apellido o, si no tiene, segundo nombre
+        $segundo = $a[1] ?? ($n[1] ?? null);
+        if ($segundo !== null) {
+            $base = $base . substr($segundo, 0, 2);
+            if (!$this->existe_i_correo($base . $dominio)) {
+                return ['correo' => $base . $dominio, 'regla' => '2'];
+            }
+            $regla = '2 + número (propuesta)';
+        } else {
+            $regla = '3';
+        }
+
+        // regla 3 (o regla complementaria): primer número consecutivo libre desde 2
+        for ($i = 2; $i < 1000; $i++) {
+            if (!$this->existe_i_correo($base . $i . $dominio)) {
+                return ['correo' => $base . $i . $dominio, 'regla' => $regla];
+            }
+        }
+        return null;
+    }
+
+
+    /**
      * Agrega una nueva persona a la base de datos.
      * Requiere que los atributos públicos nombres, apellidos, identificacion, tipo_identificacion,
      * nacimiento, correo, i_correo, celular, telefono estén previamente seteados en el objeto.

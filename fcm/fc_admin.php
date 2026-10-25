@@ -308,6 +308,7 @@ if (isset($_SESSION["id_personas"])) {
                                 <li><a class="dropdown-item" href="#" onclick="boletin_disciplina();">Informe de disciplina por periodo<span style="margin :auto;" class="badge bg-secondary rounded-pill bg-danger">Nuevo</span></a></li>
                                 <li><a class="dropdown-item" href="#" onclick="cuadro();">Cuadro de notas</a></li>
                                 <li><a class="dropdown-item" href="#" onclick="notas_faltantes();">Notas faltantes</a>
+                                <li><a class="dropdown-item" href="#" onclick="limite_linea_roja();">Límite línea roja</a></li>
                                 <li><a class="dropdown-item" href="#"
                                         onclick="listado_estudiantes_certificado();">Documentos estudiantes</a>
                                 </li>

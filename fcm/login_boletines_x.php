@@ -2,9 +2,8 @@
 <html>
 
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-    </meta>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="../JS/a076d05399.js"></script>
     <script src="../JS/jquery-3.5.1.min.js"></script>
     <script src="../JS/typed.min.js"></script>
@@ -21,6 +20,7 @@
     <title>Validacion</title>
    
     <link rel="stylesheet" href="../assets/css/login.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
 
 
@@ -103,15 +103,36 @@
                             <div class="input-group mb-1">
                                 <input name="password" id="password" type="password" name="password"  placeholder="clave"  class="form-control form-control-lg bg-light fs-6" required>
                             </div>
-                            <?php if (isset($_GET['error']) && $_GET['error'] == 1): ?>
+                            <?php
+                            // mensajes de error del inicio de sesion (auth_handler.php y google-oauth.php)
+                            $errores_login = [
+                                1 => 'La contraseña o el usuario son incorrectos.',
+                                2 => 'El correo de Google no está registrado como correo institucional en la plataforma.',
+                                3 => 'Su cuenta no tiene permiso para ingresar a la plataforma.',
+                                4 => 'No se pudo validar la cuenta de Google. Intente de nuevo.',
+                                5 => 'El correo institucional está asignado a varias personas. Comuníquese con la secretaría.'
+                            ];
+                            $error_login = intval($_GET['error'] ?? 0);
+                            if (isset($errores_login[$error_login])): ?>
                             <div style="color: red; font-size: 14px; margin-top: 5px;">
-                                La contrase&ntilde;a o el usuario son incorrectos.
+                                <?= htmlspecialchars($errores_login[$error_login]) ?>
                             </div>
                             <?php endif; ?>
-                            <div class="input-group mb-5 d-flex justify-content-between">
-
-
+                            <!-- recuperar y cambiar contraseña -->
+                            <div class="input-group mb-4 mt-2 d-flex justify-content-between small">
+                                <!-- restablece la contraseña de la plataforma (tabla login); Google solo valida el correo -->
+                                <a href="google-oauth.php?accion=recuperar"
+                                    title="Restablece la contraseña de la plataforma. Su correo institucional se usa solo para validar su identidad; la contraseña de Google no cambia.">
+                                    <i class="bi bi-shield-lock-fill"></i> ¿Olvidó su contraseña?
+                                </a>
+                                <a href="cambiar_contrasena.php" title="Cambiar la contraseña de la plataforma">
+                                    <i class="bi bi-key-fill"></i> Cambiar contraseña
+                                </a>
                             </div>
+                            <small class="text-muted d-block mb-3" style="margin-top: -1rem;">
+                                Para restablecer la contraseña de la plataforma se valida su correo institucional con Google.
+                                Su contraseña de Google no cambia.
+                            </small>
                             <div style="margin-top: 5px;" class="input-group mb-3">
                                 <button class="btn btn-lg btn-primary w-100 fs-6">Iniciar Seccion</button>
                             </div>
@@ -127,8 +148,9 @@
                 <span class="icon">
                     <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 488 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg>
                 </span>
-                Inicio con Google
+                Iniciar con el correo institucional
 			    </a>
+			    <small class="text-muted text-center d-block mt-1">Use su cuenta @imcreativo.edu.co</small>
 			    </div>
                         </form>
 

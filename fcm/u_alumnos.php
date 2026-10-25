@@ -67,6 +67,9 @@ class u_alumnos extends personas
             $stmt2->close();
         }
 
+        // 5. La persona queda con el rol estudiante (tabla persona_rol)
+        (new rol())->sincronizar_rol($id_personas, 'estudiante');
+
         return $nuevo_id;
     }
 

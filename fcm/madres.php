@@ -71,6 +71,10 @@ class madres extends imcrea {
             $stmt->execute();
             $lastId = $this->_db->insert_id;
             $stmt->close();
+            // la persona queda con el rol madre (tabla persona_rol)
+            if ($lastId) {
+                (new rol())->sincronizar_rol($id_personas, 'madre');
+            }
             return $lastId;
         } catch (Exception $e) {
             error_log("Error al insertar en madres: " . $e->getMessage());
@@ -124,6 +128,13 @@ class madres extends imcrea {
      */
     public function del_por_hijo(int $id_hijo) {
         try {
+            // personas vinculadas al hijo, para ajustar su rol despues de borrar
+            $stmt = $this->_db->prepare("SELECT DISTINCT id_personas FROM madres WHERE id_hijo = ?");
+            $stmt->bind_param("i", $id_hijo);
+            $stmt->execute();
+            $personas = array_column($stmt->get_result()->fetch_all(MYSQLI_ASSOC), 'id_personas');
+            $stmt->close();
+
             $sql  = "DELETE FROM madres WHERE id_hijo = ?";
             $stmt = $this->_db->prepare($sql);
             if ($stmt === false) {
@@ -133,6 +144,11 @@ class madres extends imcrea {
             $stmt->execute();
             $rows = $this->_db->affected_rows;
             $stmt->close();
+            // si la persona ya no es madre de ningun otro alumno, pierde el rol
+            $ro = new rol();
+            foreach ($personas as $id_persona) {
+                $ro->sincronizar_rol($id_persona, 'madre');
+            }
             return $rows;
         } catch (Exception $e) {
             error_log("Error en del_por_hijo (madres): " . $e->getMessage());

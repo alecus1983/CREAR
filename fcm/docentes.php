@@ -60,7 +60,7 @@ class docentes extends personas {
                 throw new InvalidArgumentException("El ID del docente debe ser un valor numérico.");
             }
            
-            $q = "SELECT ud.id_docente, ud.admin, p.nombres, p.apellidos, p.identificacion, ud.login, ud.fecha, p.celular, p.correo, p.i_correo, ud.materias, p.id_personas 
+            $q = "SELECT ud.id_docente, ud.admin, p.nombres, p.apellidos, p.identificacion, ud.fecha, p.celular, p.correo, p.i_correo, ud.materias, p.id_personas 
                   FROM u_docentes ud
                   INNER JOIN personas p ON ud.id_personas = p.id_personas
                   WHERE ud.id_docente = ?";
@@ -83,7 +83,8 @@ class docentes extends personas {
                 $this->nombres = $a['nombres'];
                 $this->apellidos = $a['apellidos'];
                 $this->identificacion = $a['identificacion']; // Usar propiedad de la clase padre
-                $this->login = $a['login'];
+                // la columna u_docentes.login se elimino: las claves estan en la tabla login
+                $this->login = '';
                 $this->fecha = $a['fecha'];
                 $this->celular = $a['celular']; // Usar propiedad de la clase padre
                 $this->correo = $a['correo'];   // Usar propiedad de la clase padre
@@ -112,7 +113,7 @@ class docentes extends personas {
                 throw new InvalidArgumentException("El número de identificación debe ser un valor numérico.");
             }
 
-            $q = "SELECT ud.id_docente, ud.admin, p.nombres, p.apellidos, p.identificacion, ud.login, ud.fecha, p.celular, p.correo, p.i_correo, ud.materias 
+            $q = "SELECT ud.id_docente, ud.admin, p.nombres, p.apellidos, p.identificacion, ud.fecha, p.celular, p.correo, p.i_correo, ud.materias 
                   FROM u_docentes ud 
                   INNER JOIN personas p ON ud.id_personas = p.id_personas 
 WHERE p.identificacion = ?";
@@ -136,7 +137,8 @@ WHERE p.identificacion = ?";
                 $this->nombres = $a['nombres'];
                 $this->apellidos = $a['apellidos'];
                 $this->identificacion = $a['identificacion'];
-                $this->login = $a['login'];
+                // la columna u_docentes.login se elimino: las claves estan en la tabla login
+                $this->login = '';
                 $this->fecha = $a['fecha'];
                 $this->celular = $a['celular'];
                 $this->correo = $a['correo'];
@@ -165,7 +167,7 @@ WHERE p.identificacion = ?";
                 throw new InvalidArgumentException("El formato del correo electrónico no es válido.");
             }
 
-            $q = "SELECT ud.id_docente, ud.admin, p.nombres, p.apellidos, p.identificacion, ud.login, ud.fecha, p.celular, p.correo, p.i_correo, ud.materias 
+            $q = "SELECT ud.id_docente, ud.admin, p.nombres, p.apellidos, p.identificacion, ud.fecha, p.celular, p.correo, p.i_correo, ud.materias 
                   FROM u_docentes ud 
                   INNER JOIN personas p ON ud.id_personas = p.id_personas 
                   WHERE p.i_correo = ?";
@@ -188,7 +190,8 @@ WHERE p.identificacion = ?";
                 $this->nombres = $a['nombres'];
                 $this->apellidos = $a['apellidos'];
                 $this->identificacion = $a['identificacion']; // Corregido: usar 'identificacion' de la tabla personas
-                $this->login = $a['login'];
+                // la columna u_docentes.login se elimino: las claves estan en la tabla login
+                $this->login = '';
                 $this->fecha = $a['fecha'];
                 $this->celular = $a['celular'];
                 $this->correo = $a['correo'];

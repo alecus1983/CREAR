@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ------------------------------------------------------------------
+% Instructivo para la creacion de correos institucionales
+% Instituto Mundo Creativo - dominio imcreativo.edu.co
+% ------------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{needspace}
+% iconos y logo tomados del sitio (imagenes/ y fcm/assets/images/icons/)
+\graphicspath{{instructivo_correos_img/}}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{institucional}{RGB}{0,82,147}
+\definecolor{gris}{RGB}{90,90,90}
+
+\hypersetup{pdftitle={Instructivo para la creación de correos institucionales},
+            pdfauthor={Instituto Mundo Creativo}}
+
+% encabezado y pie de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.9cm]{logo}}
+\fancyhead[R]{\small\color{gris}Instructivo de correos institucionales}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{1.2cm}
+
+% cajas para reglas, ejemplos y advertencias
+\newtcolorbox{regla}[1]{colback=institucional!5,colframe=institucional,
+  fonttitle=\bfseries,title={#1},arc=2pt}
+\newtcolorbox{nota}[1]{colback=orange!6,colframe=orange!70!black,
+  fonttitle=\bfseries,title={#1},arc=2pt}
+
+% icono pequeno junto al texto, alineado con la linea
+\newcommand{\icono}[1]{\raisebox{-0.3\height}{\includegraphics[height=1.4em]{#1}}}
+
+% correo en fuente monoespaciada
+\newcommand{\correo}[1]{\texttt{#1@imcreativo.edu.co}}
+
+% consultas SQL
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{institucional}\bfseries,
+  commentstyle=\color{gris}\itshape,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+}
+
+\title{\includegraphics[width=7cm]{logo}\\[1.2em]
+       \color{institucional}\textbf{Instructivo para la creación de\\correos institucionales}}
+\author{Instituto Mundo Creativo\\\small Dominio \texttt{imcreativo.edu.co}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+% ==================================================================
+\section{Objetivo}
+
+Establecer una forma única y uniforme de construir las direcciones de correo
+institucional de estudiantes, docentes y personal administrativo, de modo que
+cualquier persona encargada pueda generarlas sin ambigüedad y sin crear
+cuentas repetidas.
+
+Este instructivo aplica a las \textbf{cuentas nuevas}. Las cuentas que ya
+existen y no siguen esta estructura se conservan tal como están.
+
+% ==================================================================
+\section{Estructura del correo}
+
+\begin{regla}{Regla 1 -- Estructura general}
+\begin{center}
+\Large\correo{primernombre.primerapellido}
+\end{center}
+Se usa el \textbf{primer nombre} y el \textbf{primer apellido}, separados por un punto.
+\end{regla}
+
+\begin{regla}{Regla 2 -- Si el correo de la regla 1 ya existe}
+\begin{center}
+\Large\correo{primernombre.primerapellidoXX}
+\end{center}
+Donde \texttt{XX} son las \textbf{dos primeras letras del segundo apellido},
+escritas a continuación del primer apellido, sin punto ni espacio.
+
+\smallskip
+\textbf{Si la persona no tiene segundo apellido}, \texttt{XX} son las
+\textbf{dos primeras letras del segundo nombre}.
+\end{regla}
+
+\begin{regla}{Regla 3 -- Si no tiene segundo apellido ni segundo nombre}
+\begin{center}
+\Large\correo{primernombre.primerapellidoN}
+\end{center}
+Donde \texttt{N} es un \textbf{número consecutivo}, escrito a continuación del primer
+apellido y empezando en \texttt{2}. Se usa el primer número que esté libre: si
+\texttt{juan.perez2} ya existe, se prueba \texttt{juan.perez3}, y así sucesivamente.
+\end{regla}
+
+% ==================================================================
+\section{Cómo escribir el nombre y el apellido}
+
+Antes de armar el correo, el nombre y los apellidos se \emph{normalizan}
+aplicando, en orden, las siguientes reglas:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Todo en minúsculas.} \quad \texttt{Juan} $\rightarrow$ \texttt{juan}
+  \item \textbf{Sin tildes ni diéresis.} \quad \texttt{Martínez} $\rightarrow$ \texttt{martinez},
+        \quad \texttt{Güiza} $\rightarrow$ \texttt{guiza}
+  \item \textbf{La eñe se escribe como ene.} \quad \texttt{Muñoz} $\rightarrow$ \texttt{munoz}
+  \item \textbf{Solo el primer nombre.} Los nombres compuestos se reducen al primero.
+        \quad \texttt{María José} $\rightarrow$ \texttt{maria}\\
+        (el segundo nombre solo se usa en la regla 2, cuando no hay segundo apellido)
+  \item \textbf{Sin partículas.} Las palabras \emph{de, del, la, las, los} y \emph{y}
+        no se tienen en cuenta.
+        \quad \texttt{De la Cruz} $\rightarrow$ \texttt{cruz}
+  \item \textbf{Apellidos con guion se escriben unidos.}
+        \quad \texttt{Pérez-Gómez} $\rightarrow$ \texttt{perezgomez}
+  \item \textbf{Solo letras.} Se eliminan espacios, guiones, apóstrofes y cualquier
+        otro símbolo. El único punto del correo es el que separa nombre y apellido.
+\end{enumerate}
+
+Las dos letras de la regla 2 se toman del segundo apellido, o del segundo nombre,
+\emph{ya normalizado} (por ejemplo, de \texttt{Ñáñez} se toman las letras \texttt{na}).
+
+% ==================================================================
+\section{Diagrama del procedimiento}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.55cm and 1.2cm,
+    paso/.style={rectangle, rounded corners, draw=institucional, fill=institucional!6,
+                 text width=7.4cm, align=center, minimum height=0.8cm, font=\small},
+    pregunta/.style={diamond, aspect=3, draw=orange!70!black, fill=orange!8,
+                     text width=3.4cm, align=center, inner sep=1pt, font=\small},
+    fin/.style={rectangle, rounded corners=10pt, draw=green!50!black, fill=green!8,
+                text width=4.2cm, align=center, minimum height=0.9cm, font=\small},
+    flecha/.style={-{Stealth[length=2.5mm]}, thick}]
+
+  \node[paso] (norm) {Normalizar primer nombre y apellidos (sección 3)};
+  \node[paso, below=of norm] (r1) {Armar \texttt{primernombre.primerapellido}};
+  \node[pregunta, below=of r1] (p1) {¿Ya existe en Google Admin o en el sistema?};
+  \node[fin, right=of p1] (ok1) {Usar el correo de la regla 1};
+  \node[paso, below=of p1] (r2) {Agregar las 2 primeras letras del segundo apellido\\(o del segundo nombre, si no tiene segundo apellido;\\si no tiene ninguno de los dos, un número consecutivo)};
+  \node[pregunta, below=of r2] (p2) {¿Ya existe?};
+  \node[fin, right=of p2] (ok2) {Usar el correo de la regla 2 o 3};
+  \node[paso, below=of p2] (r3) {Aplicar la regla complementaria (sección 5)};
+
+  \draw[flecha] (norm) -- (r1);
+  \draw[flecha] (r1) -- (p1);
+  \draw[flecha] (p1) -- node[above, font=\small]{No} (ok1);
+  \draw[flecha] (p1) -- node[left, font=\small]{Sí} (r2);
+  \draw[flecha] (r2) -- (p2);
+  \draw[flecha] (p2) -- node[above, font=\small]{No} (ok2);
+  \draw[flecha] (p2) -- node[left, font=\small]{Sí} (r3);
+\end{tikzpicture}
+\end{center}
+
+% ==================================================================
+\section{Casos especiales}
+
+\begin{nota}{\icono{idea}\ Regla complementaria (propuesta, pendiente de aprobación)}
+La estructura definida no resuelve el caso en que \textbf{el correo de la regla 2
+también existe}. Para ese caso se propone agregar un número consecutivo al final del
+correo de la regla 2, empezando en 2, igual que en la regla 3:
+\begin{center}
+\correo{juan.perezgo} existe $\rightarrow$ \correo{juan.perezgo2}
+\end{center}
+Esta regla debe ser validada por coordinación antes de aplicarse.
+\end{nota}
+
+% ==================================================================
+% el titulo baja de pagina junto con la tabla, para que no quede solo
+\needspace{18\baselineskip}
+\section{Ejemplos}
+
+Los nombres de esta tabla son ficticios.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l}
+\toprule
+\textbf{Nombre completo} & \textbf{Situación} & \textbf{Correo asignado} \\
+\midrule
+Juan Pérez Gómez        & No existe ningún \texttt{juan.perez}        & \correo{juan.perez} \\
+Juan Pérez Rodríguez    & \texttt{juan.perez} ya existe               & \correo{juan.perezro} \\
+María José Muñoz Ríos   & Nombre compuesto y eñe                      & \correo{maria.munoz} \\
+Andrés de la Cruz Vélez & Apellido con partículas                     & \correo{andres.cruz} \\
+Ana Lucía Peña De la Hoz & \texttt{ana.pena} ya existe; partículas en el segundo apellido & \correo{ana.penaho} \\
+Luis Pérez-Gómez Díaz   & Apellido con guion                          & \correo{luis.perezgomez} \\
+Juan Carlos Pérez       & \texttt{juan.perez} ya existe y no hay segundo apellido: se usa el segundo nombre & \correo{juan.perezca} \\
+Juan Pérez              & \texttt{juan.perez} existe; sin segundo apellido ni segundo nombre (regla 3) & \correo{juan.perez2} \\
+Pedro Gómez             & \texttt{pedro.gomez} y \texttt{pedro.gomez2} ya existen (regla 3) & \correo{pedro.gomez3} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ==================================================================
+\section{Procedimiento paso a paso}
+
+\begin{enumerate}[label=\textbf{Paso \arabic*.}, leftmargin=*, itemsep=0.6em]
+  \item \textbf{Confirmar los datos de la persona.} Verificar en el documento de
+        identidad el primer y segundo nombre y el primer y segundo apellido,
+        con su ortografía correcta.
+
+  \item \textbf{Armar el correo de la regla 1} aplicando la normalización de la sección 3.
+
+  \item \icono{google}\ \textbf{Verificar que no exista en Google Workspace.} Ingresar a
+        \url{https://admin.google.com}, ir a \emph{Directorio} $\rightarrow$ \emph{Usuarios}
+        y buscar el correo. Revisar también los usuarios suspendidos y los alias,
+        porque un correo en uso por cualquiera de ellos no se puede repetir.
+
+  \item \icono{formulario}\ \textbf{Verificar que no exista en el sistema académico.} Ejecutar la
+        consulta del anexo~\ref{anexo:sql}. Si devuelve algún registro, el correo ya
+        está asignado a otra persona.
+
+  \item \textbf{Si el correo ya existe}, aplicar la regla 2 (con el segundo apellido o, si no
+        tiene, con el segundo nombre) y repetir los pasos 3 y 4. Si no tiene segundo
+        apellido ni segundo nombre, aplicar la regla 3 (número consecutivo).
+        Si el correo de la regla 2 también existe, aplicar la regla complementaria
+        de la sección 5.
+
+  \item \icono{google}\ \textbf{Crear la cuenta en Google Workspace} con el nombre y apellidos completos
+        de la persona, en la unidad organizativa que le corresponda
+        (\texttt{/Estudiantes-colegio}, \texttt{/Docentes}, \texttt{/Tecnicos} o
+        \texttt{/Empleados}), y marcar la opción de \emph{cambiar la contraseña en el
+        siguiente inicio de sesión}.
+
+  \item \icono{formulario}\ \textbf{Registrar el correo en el sistema académico}, en el campo
+        \emph{correo institucional} (\texttt{i\_correo}) de la persona.
+
+  \item \icono{candado}\ \textbf{Entregar las credenciales} a la persona o a su acudiente por un medio
+        seguro, nunca en grupos de mensajería.
+\end{enumerate}
+
+% ==================================================================
+\section{Lista de verificación}
+
+\begin{itemize}[label=$\square$, itemsep=0.3em]
+  \item El correo está todo en minúsculas, sin tildes, sin eñes y sin espacios.
+  \item Se usó solo el primer nombre y el primer apellido.
+  \item Se buscó el correo en Google Admin, incluyendo usuarios suspendidos y alias.
+  \item Se buscó el correo en el sistema académico.
+  \item Si hubo duplicado, se agregaron las dos primeras letras del segundo apellido
+        (o del segundo nombre, si no tiene segundo apellido).
+  \item Si no tiene segundo apellido ni segundo nombre, se agregó el primer número
+        consecutivo libre, empezando en 2.
+  \item La cuenta quedó en la unidad organizativa correcta.
+  \item El correo quedó registrado en el campo \texttt{i\_correo} de la persona.
+\end{itemize}
+
+% ==================================================================
+\clearpage
+\appendix
+\section{Consultas en el sistema académico}\label{anexo:sql}
+
+Verificar si un correo ya está asignado a alguna persona:
+
+\begin{lstlisting}
+-- reemplazar el correo por el que se quiere verificar
+SELECT id_personas, nombres, apellidos, i_correo
+FROM personas
+WHERE i_correo = 'juan.perez@imcreativo.edu.co';
+\end{lstlisting}
+
+Ver todos los correos que empiezan igual, para encontrar duplicados parecidos
+(por ejemplo \texttt{juan.perez}, \texttt{juan.perezgo}, \texttt{juan.perez2}):
+
+\begin{lstlisting}
+SELECT id_personas, nombres, apellidos, i_correo
+FROM personas
+WHERE i_correo LIKE 'juan.perez%@imcreativo.edu.co'
+ORDER BY i_correo;
+\end{lstlisting}
+
+Registrar el correo institucional de una persona (reemplazar el código de la persona):
+
+\begin{lstlisting}
+UPDATE personas
+SET i_correo = 'juan.perezgo@imcreativo.edu.co'
+WHERE id_personas = 1234;
+\end{lstlisting}
+
+\end{document}

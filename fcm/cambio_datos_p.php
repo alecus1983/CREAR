@@ -32,6 +32,16 @@ $personas->apellidos = $apellidos;
 $personas->identificacion =  $identificacion;
 // obtengo la lista de personas que coinciden con el criterio
 $lista = $personas->buscar_persona();
+
+// a cada persona se le agrega su codigo de docente (0 si no es docente) y si es
+// administrador: [nombres, apellidos, identificacion, id_personas, id_docente, admin]
+$docentes = (new u_docentes())->get_docentes_personas(array_map(fn($fila) => $fila[3], $lista));
+foreach ($lista as $i => $fila) {
+    $d = $docentes[intval($fila[3])] ?? null;
+    $lista[$i][4] = $d ? intval($d['id_docente']) : 0;
+    $lista[$i][5] = ($d && intval($d['admin']) === 1) ? 1 : 0;
+    $lista[$i][6] = $d ? 1 : 0;
+}
     
 // parte de la respuesta HTML
 $respuesta['html']=$html;

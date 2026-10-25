@@ -1,0 +1,17 @@
+-- elimina la columna u_docentes.login, que guardaba las claves de los docentes
+-- en texto plano. Las claves estan en la tabla login (con hash) y se validan en
+-- auth_handler.php; el inicio con Google usa el correo institucional.
+--
+-- ANTES DE EJECUTAR EN PRODUCCION, subir los archivos que ya no usan la columna:
+--   fcm/docentes.php, fcm/matricula_docente.php, fcm/validacion_docentes.php
+-- y verificar que todos los docentes con clave tengan usuario en la tabla login
+-- (la consulta debe dar 0; si no, esos docentes deben recuperar la clave con
+-- "¿Olvidó su contraseña?" usando su correo institucional):
+--
+--   SELECT COUNT(*) FROM imcreati_datam.u_docentes ud
+--   LEFT JOIN imcreati_datam.login l ON l.id_personas = ud.id_personas
+--   WHERE ud.login IS NOT NULL AND ud.login <> '' AND l.id_personas IS NULL;
+--
+-- Esta operacion no se puede deshacer: las claves en texto plano se pierden
+-- (que es el objetivo).
+ALTER TABLE imcreati_datam.u_docentes DROP COLUMN `login`;

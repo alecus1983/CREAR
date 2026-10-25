@@ -76,7 +76,7 @@ class matricula_docente extends curso
     public function listado_docentes($year)
     {
         $arr = array();
-        $q = "select id_docente,identificacion, login, nombres, apellidos from u_docentes ud inner join personas p on ud.id_personas  = p.id_personas
+        $q = "select id_docente,identificacion, nombres, apellidos from u_docentes ud inner join personas p on ud.id_personas  = p.id_personas
 where id_docente in (   select distinct id_docente from matricula_docente where year = $year) ";
 
         $c = $this->_db->query($q);
@@ -94,7 +94,7 @@ where id_docente in (   select distinct id_docente from matricula_docente where 
      *
      * @param int|string $year año lectivo a consultar
      * @return array arreglo de docentes, cada uno con las llaves
-     *               id_docente, identificacion, login, nombres, apellidos,
+     *               id_docente, identificacion, nombres, apellidos,
      *               admin y clases (numero de clases asignadas en el año),
      *               indexado por id_docente
      */
@@ -107,13 +107,13 @@ where id_docente in (   select distinct id_docente from matricula_docente where 
             // consulta los docentes que tienen al menos una
             // matricula docente en el año solicitado, agrupando
             // para contar las clases asignadas a cada uno
-            $q = "SELECT ud.id_docente, ud.admin, ud.login, p.identificacion, p.nombres, p.apellidos, p.i_correo,
+            $q = "SELECT ud.id_docente, ud.admin, p.identificacion, p.nombres, p.apellidos, p.i_correo,
                          COUNT(md.id) AS clases
                   FROM matricula_docente md
                   INNER JOIN u_docentes ud ON ud.id_docente = md.id_docente
                   INNER JOIN personas p ON p.id_personas = ud.id_personas
                   WHERE md.`year` = ?
-                  GROUP BY ud.id_docente, ud.admin, ud.login, p.identificacion, p.nombres, p.apellidos, p.i_correo
+                  GROUP BY ud.id_docente, ud.admin, p.identificacion, p.nombres, p.apellidos, p.i_correo
                   ORDER BY p.apellidos, p.nombres";
 
             // preparo la consulta
@@ -137,7 +137,6 @@ where id_docente in (   select distinct id_docente from matricula_docente where 
                 $arr[intval($a['id_docente'])] = array(
                     'id_docente'     => intval($a['id_docente']),
                     'identificacion' => $a['identificacion'],
-                    'login'          => $a['login'],
                     'nombres'        => $a['nombres'],
                     'apellidos'      => $a['apellidos'],
                     'i_correo'       => $a['i_correo'],
@@ -203,6 +202,24 @@ where id_docente in (   select distinct id_docente from matricula_docente where 
     // funcion que lista  de los gradsos de acuerdo
     // a una escolaridad dada $id_escolaridad ,
     // para un docente $id_docente y un año $year
+    /**
+     * Lista todos los grados de una escolaridad, sin importar el docente.
+     * Se usa en la matricula, donde se debe poder elegir cualquier grado.
+     *
+     * @param int $id_escolaridad Código de la escolaridad.
+     * @return array [[id_grado, grado], ...]
+     */
+    public function lista_grados_escolaridad($id_escolaridad)
+    {
+        $id_escolaridad = intval($id_escolaridad);
+        $stmt = $this->_db->prepare("SELECT id_grado, grado FROM grados WHERE id_escolaridad = ? ORDER BY grado");
+        $stmt->bind_param("i", $id_escolaridad);
+        $stmt->execute();
+        $aa = array_map(fn($a) => array($a["id_grado"], $a["grado"]), $stmt->get_result()->fetch_all(MYSQLI_ASSOC));
+        $stmt->close();
+        return $aa;
+    }
+
     public function lista_escolaridad($id_escolaridad, $id_docente = null, $year = null)
     {
 

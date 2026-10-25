@@ -1247,3 +1247,77 @@ function listado_docentes() {
   });
 
 }
+
+// carga en el div avance el formulario del limite de la linea roja
+// (registro extraordinario de notas, fc_red.php): solo administradores
+function limite_linea_roja() {
+  $("#avance").html("");
+  $("#tabla").html("");
+  $.ajax({
+    type: "GET",
+    url: "limite_linea_roja.php",
+    // evita que el beforeSend global borre la tabla
+    beforeSend: function () { },
+    success: function (html) {
+      $("#avance").html(html);
+      cargar_semanas_limite();
+    },
+    error: function (xhr) {
+      $("#avance").html(xhr.responseText || "");
+    }
+  });
+}
+
+// llena el selector de semanas del limite con las semanas registradas
+// del año y periodo elegidos (tabla semanas)
+function cargar_semanas_limite() {
+  var semana_actual = parseInt($("#form_limite_linea_roja").data("semana")) || 0;
+  var seleccionada = parseInt($("#limite_semana").val()) || semana_actual;
+  $.ajax({
+    type: "POST",
+    url: "load_semanas.php",
+    dataType: "json",
+    data: {
+      year: parseInt($("#limite_year").val()) || 0,
+      periodo: $("#limite_periodo").val()
+    },
+    beforeSend: function () { },
+    success: function (data) {
+      var semanas = Object.values(data || {});
+      var $s = $("#limite_semana").empty();
+      if (semanas.length === 0) {
+        $s.append('<option value="">Sin semanas</option>');
+        return;
+      }
+      semanas.forEach(function (s) {
+        $s.append($("<option>").val(s).text(s).prop("selected", parseInt(s) === seleccionada));
+      });
+    }
+  });
+}
+
+$(document).on("change", "#limite_year, #limite_periodo", cargar_semanas_limite);
+
+// guarda el limite de la linea roja y recarga el formulario
+$(document).on("submit", "#form_limite_linea_roja", function (e) {
+  e.preventDefault();
+  $.ajax({
+    type: "POST",
+    url: "limite_linea_roja.php",
+    dataType: "json",
+    data: $(this).serialize(),
+    beforeSend: function () { },
+    success: function (r) {
+      if (r.status == 1) {
+        swal("Guardado", "El límite de la línea roja se actualizó.", "success");
+        limite_linea_roja();
+      } else {
+        swal("No se guardó", r.message, "error");
+      }
+    },
+    error: function (xhr) {
+      var r = xhr.responseJSON || {};
+      swal("No se guardó", r.message || "Error al guardar el límite", "error");
+    }
+  });
+});

@@ -415,6 +415,8 @@ function gestion_matriculas(item) {
         //agrega el formulario de personas
         $("#paginas").load("formulario_agregar_persona.html",
           function () {
+            // padres, madres y acudientes no reciben correo institucional sugerido
+            sin_correo_sugerido();
             $("#paginas").append(
               '<div style="padding-top: 10px;" class="d-flex justify-content-end mb-3 gap-2" ><button type="button" class="btn btn-black" onclick="gestion_matriculas(9)">atras</button><button type="button" class="btn btn-dark" onclick="agregar_persona(12,padre,1)">agregar</button></div>');
 
@@ -510,6 +512,8 @@ function gestion_matriculas(item) {
       $("#avance").load("formulario_matricula_14.html", function () {
         //	agrega el formulario de personas
         $("#paginas").load("formulario_agregar_persona.html", function () {
+          // padres, madres y acudientes no reciben correo institucional sugerido
+          sin_correo_sugerido();
 
           $("#paginas").append('<div style="padding-top: 10px;" class="d-flex justify-content-end mb-3 gap-2" ><button type="button" class="btn btn-black" onclick="gestion_matriculas(13)">atras</button><button type="button" class="btn btn-dark" onclick="agregar_persona(16,madre,1)">agregar</button></div>');
 
@@ -597,6 +601,8 @@ function gestion_matriculas(item) {
       $("#avance").load("formulario_matricula_18.html", function () {
         //	agrega el formulario de personas
         $("#paginas").load("formulario_agregar_persona.html", function () {
+          // padres, madres y acudientes no reciben correo institucional sugerido
+          sin_correo_sugerido();
 
           $("#paginas").append('<div style="padding-top: 10px;" class="d-flex justify-content-end mb-3 gap-2" ><button type="button" class="btn btn-black" onclick="gestion_matriculas(17)">atras</button><button type="button" class="btn btn-dark" onclick="agregar_persona(20,acudiente,1)">agregar</button></div>');
 
@@ -1163,7 +1169,7 @@ function flujo_editar_matricula(id_matricula, item, cargar_familia) {
           // en el camobo  
           lista_escolaridad("#ac_escolaridad");
 
-          lista_grados(r["id_escolaridad"], "#ac_grado", $("#id_docente").val());
+          lista_grados(r["id_escolaridad"], "#ac_grado", $("#id_docente").val(), true);
 
           // Selecciono los valores de la matricula
           $("#ac_escolaridad").val(r["id_escolaridad"]);
@@ -1293,6 +1299,8 @@ function flujo_editar_matricula(id_matricula, item, cargar_familia) {
           loaderHide();
           loaderShow();
           $("#paginas").load("formulario_agregar_persona.html", function () {
+            // padres, madres y acudientes no reciben correo institucional sugerido
+            sin_correo_sugerido();
             loaderHide();
             $("#paginas").prepend('<div class="d-flex justify-content-end mb-3 gap-2"><button type="button" class="btn btn-secondary" onclick="flujo_editar_matricula(alumno[\'id_matricula\'],35)">atras</button><button type="button" class="btn btn-secondary" onclick="agregar_persona(38,padre,2)">agregar</button></div>');
           });
@@ -1348,6 +1356,8 @@ function flujo_editar_matricula(id_matricula, item, cargar_familia) {
           loaderHide();
           loaderShow();
           $("#paginas").load("formulario_agregar_persona.html", function () {
+            // padres, madres y acudientes no reciben correo institucional sugerido
+            sin_correo_sugerido();
             loaderHide();
             $("#paginas").prepend('<div class="d-flex justify-content-end mb-3 gap-2"><button type="button" class="btn btn-secondary" onclick="flujo_editar_matricula(alumno[id_matricula],39)">atras</button><button type="button" class="btn btn-secondary" onclick="agregar_persona(42,madre,2)">agregar</button></div>');
           });
@@ -1402,6 +1412,8 @@ function flujo_editar_matricula(id_matricula, item, cargar_familia) {
           loaderHide();
           loaderShow();
           $("#paginas").load("formulario_agregar_persona.html", function () {
+            // padres, madres y acudientes no reciben correo institucional sugerido
+            sin_correo_sugerido();
             loaderHide();
             $("#paginas").prepend('<div class="d-flex justify-content-end mb-3 gap-2"><button type="button" class="btn btn-secondary" onclick="flujo_editar_matricula(alumno[\'id_matricula\'],42)">atras</button><button type="button" class="btn btn-secondary" onclick="agregar_persona(45,acudinte,2)">agregar</button></div>');
           });

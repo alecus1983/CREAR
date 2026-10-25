@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $login_manager = new login();
     $usuario = $login_manager->verificar_login($identificacion, $password);
 
-    
+
     if ($usuario) {
 
         // Establecer variables de sesión
@@ -32,21 +32,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['autenticado'] = true;
 
         header("Location:board.php");
-        
+
         // echo json_encode([
         //    'status' => 'success',
         //    'message' => 'Login exitoso.',
         //    'redirect' => 'fc_admin.php' // O la página que corresponda
         //]);
-    }
-    else {
+    } else {
         header("Location: login_boletines_x.php?error=1");
         // echo json_encode(['status' => 'error', 'message' => 'Credenciales incorrectas.']);
     }
     exit;
-}
-else {
+} else {
     // Si no es POST, redirigir o mostrar error
-    //header('Location: login_boletines_x.html'); // O donde esté el formulario
+
     exit;
 }

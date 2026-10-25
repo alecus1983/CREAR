@@ -161,6 +161,7 @@ function cambio_datos_p(repo) {
             <div class="header-cell">Nombres</div>
             <div class="header-cell">Apellidos</div>
             <div class="header-cell">D. de identidad</div>
+            <div class="header-cell">Docente</div>
             <div class="header-cell">Actualizar</div>
             <div class="header-cell">Eliminar</div>
         </div>
@@ -175,6 +176,7 @@ function cambio_datos_p(repo) {
             <div class="table-cell" data-label="Nombres">${id[0]}</div>
             <div class="table-cell" data-label="Apellidos">${id[1]}</div>
             <div class="table-cell" data-label="D. Identidad">${id[2]}</div>
+            <div class="table-cell" data-label="Docente">${celda_docente(id)}</div>
             <div class="table-cell" data-label="Actualizar">
                 <button type="button" class="btn btn-info btn-sm" onclick="datos_persona('${id[3]}');">Actualizar</button>
             </div>
@@ -224,6 +226,112 @@ function cambio_datos_p(repo) {
 }
 
 
+
+/**
+ * Contenido de la celda Docente en el listado de gestion de personas.
+ * id = [nombres, apellidos, identificacion, id_personas, id_docente, admin, es_docente]
+ */
+function celda_docente(id) {
+    if (id[6] == 1) {
+        const id_persona = parseInt(id[3], 10);
+        // boton para hacer o quitar administrador
+        const boton_admin = (id[5] == 1)
+            ? " <button type='button' class='btn btn-outline-danger btn-sm' onclick='cambiar_admin(" + id_persona + ", 0);'>Quitar administrador</button>"
+            : " <button type='button' class='btn btn-outline-dark btn-sm' onclick='cambiar_admin(" + id_persona + ", 1);'>Hacer administrador</button>";
+        return "<span class='badge bg-success'>docente " + id[4] + "</span>" +
+            (id[5] == 1 ? " <span class='badge bg-dark'>administrador</span>" : "") + boton_admin;
+    }
+    return "<button type='button' class='btn btn-outline-success btn-sm' onclick='alta_docente(" +
+        parseInt(id[3], 10) + ");'>Rol docente</button>";
+}
+
+/**
+ * Hace o quita administrador a un docente (cambiar_admin.php).
+ * El servidor no permite quitar el ultimo administrador ni quitarse
+ * el permiso a uno mismo.
+ *
+ * @param {number} id_persona - Código de la persona (docente).
+ * @param {number} admin      - 1 para hacer administrador, 0 para quitarlo.
+ */
+function cambiar_admin(id_persona, admin) {
+    swal({
+        title: admin == 1 ? 'Hacer administrador' : 'Quitar administrador',
+        text: admin == 1
+            ? 'El docente tendrá acceso a todas las funciones de administración del sistema. ¿Desea continuar?'
+            : 'El docente perderá el acceso a las funciones de administración. ¿Desea continuar?',
+        icon: 'warning',
+        buttons: ['cancelar', admin == 1 ? 'hacer administrador' : 'quitar administrador'],
+        dangerMode: admin == 1,
+    }).then(function (confirmado) {
+        if (!confirmado) {
+            return;
+        }
+        $.ajax({
+            type: "POST",
+            url: "cambiar_admin.php",
+            dataType: "json",
+            data: { id_persona: id_persona, admin: admin },
+            // se reemplaza el beforeSend global de fc_admin.php, que borra #tabla
+            beforeSend: function () { },
+            success: function (respuesta) {
+                if (respuesta['status'] == 1) {
+                    swal('Permisos', admin == 1 ? 'El docente ahora es administrador.' : 'Se quitó el permiso de administrador.', 'success');
+                    // se actualiza el listado para mostrar el nuevo estado
+                    cambio_datos_p("#tabla");
+                } else {
+                    swal('Permisos', respuesta['message'] || 'No se pudo actualizar el permiso', 'error');
+                }
+            },
+            error: function (xhr) {
+                const mensaje = (xhr.responseJSON && xhr.responseJSON['message']) || 'Disculpe, existió un problema al actualizar el permiso';
+                swal('Permisos', mensaje, 'error');
+                console.log(xhr);
+            }
+        });
+    });
+}
+
+/**
+ * Da de alta a una persona existente como docente (alta_docente.php):
+ * la registra en u_docentes y le asigna el rol docente.
+ *
+ * @param {number} id_persona - Código de la persona.
+ */
+function alta_docente(id_persona) {
+    swal({
+        title: 'Dar de alta docente',
+        text: '¿Desea registrar a esta persona como docente?',
+        icon: 'warning',
+        buttons: ['cancelar', 'dar de alta'],
+    }).then(function (confirmado) {
+        if (!confirmado) {
+            return;
+        }
+        $.ajax({
+            type: "POST",
+            url: "alta_docente.php",
+            dataType: "json",
+            data: { id_persona: id_persona },
+            // se reemplaza el beforeSend global de fc_admin.php, que borra #tabla
+            beforeSend: function () { },
+            success: function (respuesta) {
+                if (respuesta['status'] == 1) {
+                    swal('Docente',
+                        respuesta['nombre'] + (respuesta['ya_existia'] ? ' ya era docente' : ' quedó registrado como docente')
+                        + ' con el código ' + respuesta['id_docente'] + '.', 'success');
+                    // se actualiza el listado para mostrar el nuevo estado
+                    cambio_datos_p("#tabla");
+                } else {
+                    swal('Error', respuesta['message'] || 'No se pudo dar de alta al docente', 'error');
+                }
+            },
+            error: function (xhr) {
+                swal('Disculpe, existió un problema al dar de alta al docente');
+                console.log(xhr);
+            }
+        });
+    });
+}
 
 /**
  * Muestra un listado de personas que coinciden con los criterios de búsqueda introducidos en el formulario
@@ -323,6 +431,42 @@ function formulario_agregar_persona() {
             $("#ad_identificacion").on("change", function () {
                 verificar_identificacion_persona($(this).val());
             });
+
+            // roles de la persona: definen si se sugiere correo institucional.
+            // Una persona puede tener varios roles (ej. docente y madre).
+            // Solo se agrega aqui (gestion de personas); en la matricula el rol
+            // ya se conoce por el paso del formulario
+            // los roles se cargan desde la tabla rol (lista_roles.php)
+            $("#formulario_agregar_persona > .row").first().after(
+                "<div class='row'><div class='col' id='ad_roles_persona'>" +
+                "<label class='form-label d-block'>roles de la persona</label>" +
+                "<div id='ayuda_roles_persona' class='form-text'>" +
+                "marque todos los que apliquen. Los roles con correo institucional reciben correo sugerido.</div>" +
+                "</div></div>");
+            $.ajax({
+                type: "POST",
+                url: "lista_roles.php",
+                dataType: "json",
+                // se reemplaza el beforeSend global de fc_admin.php, que borra #tabla
+                beforeSend: function () { },
+                success: function (roles) {
+                    roles.forEach(function (rol) {
+                        const id = "ad_rol_" + rol[0];
+                        $("#ayuda_roles_persona").before(
+                            $("<div class='form-check form-check-inline'>").append(
+                                $("<input class='form-check-input ad_rol_persona' type='checkbox'>")
+                                    .attr({ id: id, value: rol[0], "data-correo": rol[2] }),
+                                $("<label class='form-check-label'>").attr("for", id).text(rol[1])
+                            ));
+                    });
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                }
+            });
+
+            // hasta que se marque un rol con correo no se sugiere correo
+            sin_correo_sugerido();
         }
     });
 
@@ -360,6 +504,9 @@ function verificar_identificacion_persona(identificacion) {
             url: "verificar_identificacion_persona.php",
             dataType: "json",
             data: { identificacion: identificacion },
+            // se reemplaza el beforeSend global de fc_admin.php, que borra #tabla:
+            // en gestion de personas el formulario esta dentro de #tabla
+            beforeSend: function () { },
             success: function (respuesta) {
                 if (respuesta['status'] == 1) {
                     swal('Identificación duplicada', 'Ya existe una persona con la identificación ' + identificacion + '.', 'warning');
@@ -418,6 +565,8 @@ function agregar_persona(formulario, personax, ea) {
     persona.expedido_en = ($("#ad_expedido_en").val() || "").trim();
     persona.municipio_nacimiento = ($("#ad_municipio_nacimiento").val() || "").trim();
     persona.sexo = ($("#ad_sexo").val() || "");
+    // roles marcados (solo existen en gestion de personas); se guardan en persona_rol
+    persona.roles = $(".ad_rol_persona:checked").map(function () { return this.value; }).get();
 
     /**
      * Función interna que realiza el AJAX de inserción (add_persona.php).
@@ -498,59 +647,59 @@ function agregar_persona(formulario, personax, ea) {
 
     // ── PASO 1: Verificar si ya existe una persona con nombre/apellido similar ──
     function verificar_nombre_e_insertar() {
-    $.ajax({
-        type: "POST",
-        url: "verificar_nombre_persona.php",
-        dataType: "json",
-        data: {
-            nombres: persona.nombres,
-            apellidos: persona.apellidos
-        },
-        success: function (verificacion) {
+        $.ajax({
+            type: "POST",
+            url: "verificar_nombre_persona.php",
+            dataType: "json",
+            data: {
+                nombres: persona.nombres,
+                apellidos: persona.apellidos
+            },
+            success: function (verificacion) {
 
-            if (verificacion['status'] == 1 && verificacion['encontrados'].length > 0) {
+                if (verificacion['status'] == 1 && verificacion['encontrados'].length > 0) {
 
-                // Construir lista HTML de similares para mostrar en el swal
-                let lista = verificacion['encontrados'].map(function (p) {
-                    return '• ' + p.nombres + ' ' + p.apellidos + ' (ID: ' + p.identificacion + ')';
-                }).join('\n');
+                    // Construir lista HTML de similares para mostrar en el swal
+                    let lista = verificacion['encontrados'].map(function (p) {
+                        return '• ' + p.nombres + ' ' + p.apellidos + ' (ID: ' + p.identificacion + ')';
+                    }).join('\n');
 
-                // Mostrar swal de confirmación con la lista de similares
-                swal({
-                    title: '⚠️ Posible persona duplicada',
-                    text: 'Ya existe(n) persona(s) con nombre o apellido similar:\n\n' + lista + '\n\n¿Desea continuar y registrar de todas formas?',
-                    icon: 'warning',
-                    buttons: {
-                        cancelar: {
-                            text: 'Cancelar',
-                            value: false,
-                            className: 'btn btn-secondary'
+                    // Mostrar swal de confirmación con la lista de similares
+                    swal({
+                        title: '⚠️ Posible persona duplicada',
+                        text: 'Ya existe(n) persona(s) con nombre o apellido similar:\n\n' + lista + '\n\n¿Desea continuar y registrar de todas formas?',
+                        icon: 'warning',
+                        buttons: {
+                            cancelar: {
+                                text: 'Cancelar',
+                                value: false,
+                                className: 'btn btn-secondary'
+                            },
+                            confirmar: {
+                                text: 'Sí, continuar',
+                                value: true,
+                                className: 'btn btn-warning'
+                            }
                         },
-                        confirmar: {
-                            text: 'Sí, continuar',
-                            value: true,
-                            className: 'btn btn-warning'
+                        dangerMode: true
+                    }).then(function (confirmado) {
+                        if (confirmado) {
+                            ejecutar_insercion();
                         }
-                    },
-                    dangerMode: true
-                }).then(function (confirmado) {
-                    if (confirmado) {
-                        ejecutar_insercion();
-                    }
-                    // Si cancela, simplemente no hace nada
-                });
+                        // Si cancela, simplemente no hace nada
+                    });
 
-            } else {
-                // No hay similares → insertar directamente
+                } else {
+                    // No hay similares → insertar directamente
+                    ejecutar_insercion();
+                }
+            },
+            error: function () {
+                // Si falla la verificación, se continúa con la inserción por seguridad
+                console.warn("No se pudo verificar similares. Se continúa con la inserción.");
                 ejecutar_insercion();
             }
-        },
-        error: function () {
-            // Si falla la verificación, se continúa con la inserción por seguridad
-            console.warn("No se pudo verificar similares. Se continúa con la inserción.");
-            ejecutar_insercion();
-        }
-    });
+        });
     }
 
 }
@@ -1264,6 +1413,95 @@ function habilitar_institucion_anterior(habilitar) {
 $(document).on('change', '#ac_proviene_otra_institucion', function () {
     habilitar_institucion_anterior(this.checked);
 });
+
+// ultimo correo institucional sugerido en formulario_agregar_persona.html
+let ultimo_i_correo_sugerido = "";
+
+/**
+ * Marca el formulario_agregar_persona.html recien cargado para que no se
+ * sugiera correo institucional. Se usa al agregar padres, madres y acudientes,
+ * que no reciben correo institucional.
+ */
+function sin_correo_sugerido() {
+    $("#formulario_agregar_persona").attr("data-sin-correo-sugerido", "1");
+}
+
+/**
+ * Al marcar o desmarcar los roles de la persona en gestion de personas se activa
+ * o desactiva la sugerencia de correo institucional. Se sugiere correo si alguno
+ * de los roles marcados recibe correo institucional (rol.correo_institucional).
+ */
+function cambiar_roles_persona() {
+    const con_correo = $(".ad_rol_persona:checked").toArray()
+        .some(c => c.getAttribute("data-correo") === "1");
+
+    if (con_correo) {
+        $("#formulario_agregar_persona").removeAttr("data-sin-correo-sugerido");
+        sugerir_i_correo();
+        return;
+    }
+
+    sin_correo_sugerido();
+    // se quita el correo sugerido, pero no uno digitado a mano
+    const campo = $("#ad_i_correo");
+    if (ultimo_i_correo_sugerido !== "" && (campo.val() || "").trim() === ultimo_i_correo_sugerido) {
+        campo.val("");
+    }
+    $("#ayuda_i_correo").text("digite el correo institucional por favor.");
+}
+
+// el formulario se carga dinamicamente, por eso el evento se delega en document
+$(document).on('change', '.ad_rol_persona', cambiar_roles_persona);
+
+/**
+ * Sugiere el correo institucional cuando se completan el nombre y el apellido,
+ * segun el instructivo de correos (sugerir_correo.php). El correo solo se coloca
+ * en el campo si esta vacio o si aun tiene la sugerencia anterior, para no
+ * reemplazar un correo digitado a mano.
+ */
+function sugerir_i_correo() {
+    // padres, madres y acudientes no reciben correo institucional sugerido
+    if ($("#formulario_agregar_persona").attr("data-sin-correo-sugerido") === "1") {
+        return;
+    }
+    const nombres = ($("#ad_nombres").val() || "").trim();
+    const apellidos = ($("#ad_apellidos").val() || "").trim();
+    if (nombres === "" || apellidos === "") {
+        return;
+    }
+
+    $.ajax({
+        type: "POST",
+        url: "sugerir_correo.php",
+        dataType: "json",
+        data: { nombres: nombres, apellidos: apellidos },
+        // se reemplaza el beforeSend global de fc_admin.php, que borra #tabla:
+        // en gestion de personas el formulario esta dentro de #tabla
+        beforeSend: function () { },
+        success: function (respuesta) {
+            if (respuesta['status'] != 1) {
+                return;
+            }
+            const campo = $("#ad_i_correo");
+            const actual = (campo.val() || "").trim();
+            if (actual === "" || actual === ultimo_i_correo_sugerido) {
+                campo.val(respuesta['correo']);
+            }
+            ultimo_i_correo_sugerido = respuesta['correo'];
+
+            $("#ayuda_i_correo").empty()
+                .append("Correo sugerido: ")
+                .append($("<b>").text(respuesta['correo']))
+                .append(" (regla " + respuesta['regla'] + "). Verifique que no exista en Google Workspace.");
+        },
+        error: function (xhr) {
+            console.log(xhr);
+        }
+    });
+}
+
+// el formulario se carga dinamicamente con .load(), por eso el evento se delega en document
+$(document).on('change', '#ad_nombres, #ad_apellidos', sugerir_i_correo);
 
 /**
  * Campos de la institucion de procedencia que se deben validar:

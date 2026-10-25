@@ -31,6 +31,9 @@ if (is_array($datos_a) && isset($datos_a['id_alumnos'])) {
     $id_alumno = $alumno->add_alumno($id_persona);
 }
 
+// la persona matriculada queda con el rol estudiante (tabla persona_rol)
+(new rol())->sincronizar_rol($id_persona, 'estudiante');
+
 // ajusto el formato
 echo json_encode($id_alumno);
 ?>

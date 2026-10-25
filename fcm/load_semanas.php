@@ -3,9 +3,9 @@
 require_once('datos.php');
 
 // se  recupera el nombre por el método POST
-$periodo = $_POST["periodo"];
+$periodo = intval($_POST["periodo"] ?? 0);
 // el año
-$year = $_POST['year'];
+$year = intval($_POST['year'] ?? 0);
 
 // creo objeto semanas
 $sem = new semana();
