@@ -150,7 +150,7 @@ class personas extends imcrea
                 $parametros_orden[] = addcslashes($identificacion, '\\%_') . "%";
             }
 
-            $q = "SELECT nombres, apellidos, identificacion, id_personas FROM personas";
+            $q = "SELECT nombres, apellidos, identificacion, id_personas, i_correo FROM personas";
             if (count($condiciones) > 0) {
                 $q .= " WHERE " . implode(" AND ", $condiciones);
             }
@@ -171,7 +171,7 @@ class personas extends imcrea
 
             $aa = array();
             while ($resultado = $result->fetch_array(MYSQLI_NUM)) {
-                array_push($aa, array($resultado[0], $resultado[1], $resultado[2], $resultado[3]));
+                array_push($aa, array($resultado[0], $resultado[1], $resultado[2], $resultado[3], $resultado[4]));
             }
 
             $stmt->close();
@@ -505,10 +505,23 @@ class personas extends imcrea
     {
         $texto = mb_strtolower(trim($texto), 'UTF-8');
         $texto = strtr($texto, [
-            'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u',
-            'à' => 'a', 'è' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u',
-            'ä' => 'a', 'ë' => 'e', 'ï' => 'i', 'ö' => 'o', 'ü' => 'u',
-            'ñ' => 'n', 'ç' => 'c'
+            'á' => 'a',
+            'é' => 'e',
+            'í' => 'i',
+            'ó' => 'o',
+            'ú' => 'u',
+            'à' => 'a',
+            'è' => 'e',
+            'ì' => 'i',
+            'ò' => 'o',
+            'ù' => 'u',
+            'ä' => 'a',
+            'ë' => 'e',
+            'ï' => 'i',
+            'ö' => 'o',
+            'ü' => 'u',
+            'ñ' => 'n',
+            'ç' => 'c'
         ]);
 
         $particulas = ['de', 'del', 'la', 'las', 'los', 'y'];
@@ -1340,11 +1353,9 @@ class personas extends imcrea
             $stmt->close();
 
             return $fila ? (int) $fila['id_personas'] : null;
-
         } catch (\Exception $e) {
             error_log("Error en get_id_padre_por_id_alumno: " . $e->getMessage());
             return null;
         }
     }
 }
-

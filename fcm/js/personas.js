@@ -169,6 +169,9 @@ function cambio_datos_p(repo) {
     </div>
 `);
 
+                // al eliminar se repite la busqueda para refrescar la tabla
+                let refrescar = `() => cambio_datos_p('${repo}')`;
+
                 respuesta['json'].forEach(id => {
                     // Usamos template literals para inyectar las variables directamente
                     $(".table-body").append(`
@@ -181,7 +184,7 @@ function cambio_datos_p(repo) {
                 <button type="button" class="btn btn-info btn-sm" onclick="datos_persona('${id[3]}');">Actualizar</button>
             </div>
             <div class="table-cell" data-label="Eliminar">
-                <button type="button" class="btn btn-warning btn-sm" onclick="eliminar_persona('${id[3]}');">Eliminar</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="eliminar_persona('${id[3]}', ${refrescar});">Eliminar</button>
             </div>
         </div>
     `);
@@ -372,6 +375,7 @@ function cambio_datos(repo, personax, form) {
                     "<th scope='col'>Nombres</th>" +
                     "<th scope='col'>Apellidos</th>" +
                     "<th scope='col'>D. de identidad</th>" +
+                    "<th scope='col'>Correo</th>" +
                     "<th scope='col'>Actualizar</th>" +
                     "<th scope='col'>Selecionar</th>" +
                     "<th scope='col'>Eliminar</th>" +
@@ -382,8 +386,10 @@ function cambio_datos(repo, personax, form) {
                 respuesta['json'].forEach(id => {
                     // si el formulario es mayor a 30 es del formulario de editar matriculas
                     let funcion_seleccion = (form < 30) ? "seleccionar_persona" : "seleccionar_persona_editar";
+                    // al eliminar se repite la busqueda para refrescar la tabla
+                    let refrescar = "() => cambio_datos(" + JSON.stringify(repo) + ", " + JSON.stringify(personax) + ", " + JSON.stringify(form) + ")";
                     // se agrega fila a la tabla
-                    $('#lista_e').append("<tr><td>" + id[0] + "</td><td>" + id[1] + "</td><td>" + id[2] + "</td><td><button type='button' class='btn btn-info' onclick='datos_persona(\"" + id[3] + "\");'>actualizar</button></td><td><button type='button' class='btn btn-success' onclick='" + funcion_seleccion + "(" + id[3] + ",  " + respuesta['persona'] + ", " + form + ");'>seleccionar</button></td></tr>");
+                    $('#lista_e').append("<tr><td>" + id[0] + "</td><td>" + id[1] + "</td><td>" + id[2] + "</td><td>" + (id[4] || "") + "</td><td><button type='button' class='btn btn-info' onclick='datos_persona(\"" + id[3] + "\");'>actualizar</button></td><td><button type='button' class='btn btn-success' onclick='" + funcion_seleccion + "(" + id[3] + ",  " + respuesta['persona'] + ", " + form + ");'>seleccionar</button></td><td><button type='button' class='btn btn-warning' onclick='eliminar_persona(\"" + id[3] + "\", " + refrescar + ");'>eliminar</button></td></tr>");
 
                 });
 
@@ -1127,7 +1133,9 @@ function get_persona_alumno(id_alumno, personax) {
 
 // permite eliminar una persona
 // recibe como entrada el id_persona
-function eliminar_persona(id_personas) {
+// al_eliminar: funcion opcional que se ejecuta cuando la persona se elimina con exito
+// (p. ej. para refrescar la tabla de resultados)
+function eliminar_persona(id_personas, al_eliminar) {
 
     swal({
         title: "Esta seguro?",
@@ -1152,6 +1160,10 @@ function eliminar_persona(id_personas) {
                         // si la respuesta es positiva
                         if (respuesta['status'] == 1) {
                             swal('Persona', 'Se elimino la persona con  éxito', 'success');
+                            // refresco la vista que invoco la eliminacion
+                            if (typeof al_eliminar === 'function') {
+                                al_eliminar();
+                            }
 
                         } else {
                             if (respuesta['status'] == 20) {

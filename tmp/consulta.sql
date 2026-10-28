@@ -965,4 +965,4 @@ ALTER TABLE imcreati_datam.c_2026 ADD COLUMN D_p4 double DEFAULT NULL AFTER D32;
 describe imcreati_datam.c_2026
 
 
-delete from imcreati_datam.matricula  where id = 3559
+delete from imcreati_datam.matricula  where id > 3559
