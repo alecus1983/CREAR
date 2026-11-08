@@ -30,10 +30,8 @@ $ano = date('Y');
 	<script src="js/all.js"></script>
 	<link href="../imagenes/escudo.gif" rel="shortcut icon" />
 	<script src="./js/sweetalert.min.js"></script>
-	<script src="./js/jquery-3.5.1.min.js">
-		< /scrip > <
-		script src = "./js/ajax.js" >
-	</script>
+	<script src="./js/jquery-3.5.1.min.js"></script>
+	<script src="./js/ajax.js"></script>
 	<link rel="stylesheet" href="estilos.css" type="text/css">
 
 	<style>

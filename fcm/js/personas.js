@@ -161,6 +161,7 @@ function cambio_datos_p(repo) {
             <div class="header-cell">Nombres</div>
             <div class="header-cell">Apellidos</div>
             <div class="header-cell">D. de identidad</div>
+            <div class="header-cell">Correo</div>
             <div class="header-cell">Docente</div>
             <div class="header-cell">Actualizar</div>
             <div class="header-cell">Eliminar</div>
@@ -179,9 +180,10 @@ function cambio_datos_p(repo) {
             <div class="table-cell" data-label="Nombres">${id[0]}</div>
             <div class="table-cell" data-label="Apellidos">${id[1]}</div>
             <div class="table-cell" data-label="D. Identidad">${id[2]}</div>
+            <div class="table-cell" data-label="Correo">${id[4] || ""}</div>
             <div class="table-cell" data-label="Docente">${celda_docente(id)}</div>
             <div class="table-cell" data-label="Actualizar">
-                <button type="button" class="btn btn-info btn-sm" onclick="datos_persona('${id[3]}');">Actualizar</button>
+            <button type="button" class="btn btn-info btn-sm" onclick="datos_persona('${id[3]}');">Actualizar</button>
             </div>
             <div class="table-cell" data-label="Eliminar">
                 <button type="button" class="btn btn-warning btn-sm" onclick="eliminar_persona('${id[3]}', ${refrescar});">Eliminar</button>
@@ -235,14 +237,14 @@ function cambio_datos_p(repo) {
  * id = [nombres, apellidos, identificacion, id_personas, id_docente, admin, es_docente]
  */
 function celda_docente(id) {
-    if (id[6] == 1) {
+    if (id[7] == 1) {
         const id_persona = parseInt(id[3], 10);
         // boton para hacer o quitar administrador
-        const boton_admin = (id[5] == 1)
+        const boton_admin = (id[6] == 1)
             ? " <button type='button' class='btn btn-outline-danger btn-sm' onclick='cambiar_admin(" + id_persona + ", 0);'>Quitar administrador</button>"
             : " <button type='button' class='btn btn-outline-dark btn-sm' onclick='cambiar_admin(" + id_persona + ", 1);'>Hacer administrador</button>";
-        return "<span class='badge bg-success'>docente " + id[4] + "</span>" +
-            (id[5] == 1 ? " <span class='badge bg-dark'>administrador</span>" : "") + boton_admin;
+        return "<span class='badge bg-success'>docente " + id[5] + "</span>" +
+            (id[6] == 1 ? " <span class='badge bg-dark'>administrador</span>" : "") + boton_admin;
     }
     return "<button type='button' class='btn btn-outline-success btn-sm' onclick='alta_docente(" +
         parseInt(id[3], 10) + ");'>Rol docente</button>";
