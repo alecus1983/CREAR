@@ -1,11 +1,11 @@
 -- borra el contenido de los datos
-DROP TABLE  imcreati_datam.c_2026;
+-- DROP TABLE  imcreati_datam.c_2023;
 /*
  * Consulta para agrupar las notas en  una nueva estructura
  * Cada fila representa un periodo de un estudiante
  */ 
 
-create table imcreati_datam.c_2026 as
+create table imcreati_datam.c_2023 as
 -- consulta
 SELECT id_alumno, id_materia,
     max(id_docente) as docente,
@@ -271,91 +271,94 @@ SELECT id_alumno, id_materia,
     null AS `l3_p3`,
 
     -- CUARTO PERIODO
+
+-- SEMANA 25 (id_semana = 25)
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 1 THEN nota END) AS `25A`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 2 THEN nota END) AS `25B`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 3 THEN nota END) AS `25C`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 4 THEN nota END) AS `25D`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 5 THEN nota END) AS `25E`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 6 THEN nota END) AS `25F`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 7 THEN nota END) AS `25G`,
+    MAX(CASE WHEN id_semana = 25 AND id_ponderado = 20 THEN nota END) AS `D25`,
     
-    -- SEMANA 25 (id_semana = 25)
-    null AS `25A`,
-    null AS `25B`,
-    null AS `25C`,
-    null AS `25D`,
-    null AS `25E`,
-    null AS `25F`,
-    null AS `25G`,
-    null AS `D25`,
-  
-    -- SEMANA 26 (id_semana = 26)
-    null AS `26A`,
-    null AS `26B`,
-    null AS `26C`,
-    null AS `26D`,
-    null AS `26E`,
-    null AS `26F`,
-    null AS `26G`,
-    null AS `D26`,
+ -- SEMANA 26 (id_semana = 26)
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 1 THEN nota END) AS `26A`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 2 THEN nota END) AS `26B`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 3 THEN nota END) AS `26C`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 4 THEN nota END) AS `26D`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 5 THEN nota END) AS `26E`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 6 THEN nota END) AS `26F`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 7 THEN nota END) AS `26G`,
+    MAX(CASE WHEN id_semana = 26 AND id_ponderado = 20 THEN nota END) AS `D26`,
 
     -- SEMANA 27 (id_semana = 27)
-    null AS `27A`,
-    null AS `27B`,
-    null AS `27C`,
-    null AS `27D`,
-    null AS `27E`,
-    null AS `27F`,
-    null AS `27G`,
-    null AS `D27`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 1 THEN nota END) AS `27A`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 2 THEN nota END) AS `27B`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 3 THEN nota END) AS `27C`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 4 THEN nota END) AS `27D`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 5 THEN nota END) AS `27E`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 6 THEN nota END) AS `27F`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 7 THEN nota END) AS `27G`,
+    MAX(CASE WHEN id_semana = 27 AND id_ponderado = 20 THEN nota END) AS `D27`,
 
     -- SEMANA 28 (id_semana = 28)
-    null AS `28A`,
-    null AS `28B`,
-    null AS `28C`,
-    null AS `28D`,
-    null AS `28E`,
-    null AS `28F`,
-    null AS `28G`,
-    null AS `28H`,
-    null AS `D28`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 1 THEN nota END) AS `28A`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 2 THEN nota END) AS `28B`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 3 THEN nota END) AS `28C`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 4 THEN nota END) AS `28D`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 5 THEN nota END) AS `28E`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 6 THEN nota END) AS `28F`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 7 THEN nota END) AS `28G`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 8 THEN nota END) AS `28H`,
+    MAX(CASE WHEN id_semana = 28 AND id_ponderado = 20 THEN nota END) AS `D28`,
 
     -- SEMANA 29 (id_semana = 29)
-    null AS `29A`,
-    null AS `29B`,
-    null AS `29C`,
-    null AS `29D`,
-    null AS `29E`,
-    null AS `29F`,
-    null AS `29G`,
-    null AS `D29`, 
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 1 THEN nota END) AS `29A`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 2 THEN nota END) AS `29B`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 3 THEN nota END) AS `29C`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 4 THEN nota END) AS `29D`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 5 THEN nota END) AS `29E`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 6 THEN nota END) AS `29F`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 7 THEN nota END) AS `29G`,
+    MAX(CASE WHEN id_semana = 29 AND id_ponderado = 20 THEN nota END) AS `D29`, 
 
     -- SEMANA 30 (id_semana = 30)
-    null AS `30A`,
-    null AS `30B`,
-    null AS `30C`,
-    null AS `30D`,
-    null AS `30E`,
-    null AS `30F`,
-    null AS `30G`,
-    null AS `D30`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 1 THEN nota END) AS `30A`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 2 THEN nota END) AS `30B`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 3 THEN nota END) AS `30C`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 4 THEN nota END) AS `30D`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 5 THEN nota END) AS `30E`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 6 THEN nota END) AS `30F`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 7 THEN nota END) AS `30G`,
+    MAX(CASE WHEN id_semana = 30 AND id_ponderado = 20 THEN nota END) AS `D30`,
 
     -- SEMANA 31 (id_semana = 31)
-    null AS `31A`,
-    null AS `31B`,
-    null AS `31C`,
-    null AS `31D`,
-    null AS `31E`,
-    null AS `31F`,
-    null AS `31G`,
-    null AS `D31`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 1 THEN nota END) AS `31A`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 2 THEN nota END) AS `31B`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 3 THEN nota END) AS `31C`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 4 THEN nota END) AS `31D`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 5 THEN nota END) AS `31E`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 6 THEN nota END) AS `31F`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 7 THEN nota END) AS `31G`,
+    MAX(CASE WHEN id_semana = 31 AND id_ponderado = 20 THEN nota END) AS `D31`,
 
     -- SEMANA 32 (id_semana = 32)
-    null AS `32E`,
-    null AS `32F`,
-    null AS `32G`,
-    null AS `32I`,
-    null AS `32J`,
+    -- Nota: Siguiendo tu ALTER TABLE, la semana 8 solo tiene de la E (5) a la J (10)
+    MAX(CASE WHEN id_semana = 32 AND id_ponderado = 5 THEN nota END) AS `32E`,
+    MAX(CASE WHEN id_semana = 32 AND id_ponderado = 6 THEN nota END) AS `32F`,
+    MAX(CASE WHEN id_semana = 32 AND id_ponderado = 7 THEN nota END) AS `32G`,
+    MAX(CASE WHEN id_semana = 32 AND id_ponderado = 9 THEN nota END) AS `32I`,
+    MAX(CASE WHEN id_semana = 32 AND id_ponderado = 10 THEN nota END) AS `32J`,
     null as 'R4',
-    null AS `D32`,
-    null AS `l1_p4`,
+    MAX(CASE WHEN id_semana = 32 AND id_ponderado = 20 THEN nota END) AS `D32`,
+    MAX(CASE WHEN id_materia = 20 AND periodo = 4 THEN nota END) AS 'D_p4',
+    MAX(CASE WHEN id_logro > 0 THEN id_logro END) AS `l1_p4`,
     null AS `l2_p4`,
     null AS `l3_p4`
+
     
-FROM imcreati_datam.calificaciones_2026
+FROM imcreati_data.calificaciones_2023
 where id_alumno > 0
 GROUP BY id_alumno, id_materia
 order by  id_materia, id_alumno;

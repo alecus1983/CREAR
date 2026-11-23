@@ -115,7 +115,7 @@ class personas extends imcrea
      * Busca personas en función del nombre, apellido y/o número de identificación.
      * Utiliza sentencias preparadas para mayor seguridad.
      *
-     * @return array Un array de arrays con nombres, apellidos, identificación e id_personas.
+     * @return array Un array de arrays con nombres, apellidos, identificación, id_personas, i_correo y u_alumnos.
      */
     public function buscar_persona()
     {
@@ -150,7 +150,7 @@ class personas extends imcrea
                 $parametros_orden[] = addcslashes($identificacion, '\\%_') . "%";
             }
 
-            $q = "SELECT nombres, apellidos, identificacion, id_personas, i_correo FROM personas";
+            $q = "SELECT nombres, apellidos, identificacion, id_personas, i_correo, u_alumnos FROM personas";
             if (count($condiciones) > 0) {
                 $q .= " WHERE " . implode(" AND ", $condiciones);
             }
@@ -171,7 +171,7 @@ class personas extends imcrea
 
             $aa = array();
             while ($resultado = $result->fetch_array(MYSQLI_NUM)) {
-                array_push($aa, array($resultado[0], $resultado[1], $resultado[2], $resultado[3], $resultado[4]));
+                array_push($aa, array($resultado[0], $resultado[1], $resultado[2], $resultado[3], $resultado[4], $resultado[5]));
             }
 
             $stmt->close();

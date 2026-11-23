@@ -162,6 +162,7 @@ function cambio_datos_p(repo) {
             <div class="header-cell">Apellidos</div>
             <div class="header-cell">D. de identidad</div>
             <div class="header-cell">Correo</div>
+            <div class="header-cell">Codigo alumno</div>
             <div class="header-cell">Docente</div>
             <div class="header-cell">Actualizar</div>
             <div class="header-cell">Eliminar</div>
@@ -181,6 +182,7 @@ function cambio_datos_p(repo) {
             <div class="table-cell" data-label="Apellidos">${id[1]}</div>
             <div class="table-cell" data-label="D. Identidad">${id[2]}</div>
             <div class="table-cell" data-label="Correo">${id[4] || ""}</div>
+            <div class="table-cell" data-label="Codigo alumno">${id[8] ?? ""}</div>
             <div class="table-cell" data-label="Docente">${celda_docente(id)}</div>
             <div class="table-cell" data-label="Actualizar">
             <button type="button" class="btn btn-info btn-sm" onclick="datos_persona('${id[3]}');">Actualizar</button>

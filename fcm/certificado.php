@@ -27,7 +27,7 @@ ini_set('display_errors', 1);
 ///////////////////////////////////////////////////////////////
 
 // se inserta este fichero para generar el documento en pdf
-require('../fpdf/fpdf.php');
+require('../tfpdf/tfpdf.php');
 // se requiere este fichero para realizar la conexion con
 // el gestor de bases de datos base de datos mysql
 require_once 'datos.php';
@@ -221,7 +221,7 @@ function enc($s)
 }
 
 // Se establece el tipo de cabecera  que tendra el documento
-class PDF extends FPDF
+class PDF extends TFPDF
 {
     //Cabecera de pagina
     function Header()

@@ -34,10 +34,12 @@ $personas->identificacion =  $identificacion;
 $lista = $personas->buscar_persona();
 
 // a cada persona se le agrega su codigo de docente (0 si no es docente) y si es
-// administrador: [nombres, apellidos, identificacion, id_personas, i_correo, id_docente, admin, es_docente]
+// administrador: [nombres, apellidos, identificacion, id_personas, i_correo, id_docente, admin, es_docente, u_alumnos]
 $docentes = (new u_docentes())->get_docentes_personas(array_map(fn($fila) => $fila[3], $lista));
 foreach ($lista as $i => $fila) {
     $d = $docentes[intval($fila[3])] ?? null;
+    // codigo de alumno (personas.u_alumnos); se guarda en la posicion 8 porque la 5 se reutiliza
+    $lista[$i][8] = $fila[5];
     $lista[$i][5] = $d ? intval($d['id_docente']) : 0;
     $lista[$i][6] = ($d && intval($d['admin']) === 1) ? 1 : 0;
     $lista[$i][7] = $d ? 1 : 0;

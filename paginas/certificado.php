@@ -94,7 +94,7 @@ $pdf=new PDF();
 $qg = "SELECT * FROM grados WHERE id_grado =".$grado;
 
 // se ejecuta la consulta de los grados
-$qgx = mysqli_query($link, $qg) or die('Consulta a tabla  grados  fallida: ' . mysql_error());
+$qgx = mysqli_query($link, $qg) or die('Consulta a tabla  grados  fallida: ' . mysqli_error($link));
 
 // Recupero los datos del grado $grado
 $datog = mysqli_fetch_array($qgx);
@@ -120,7 +120,7 @@ ORDER BY alumnos.id_alumno";
 //AND calificaciones.periodo =".$periodo."
 
 // se ejecuta la aconsulta en la base de datos
-$q3x = mysqli_query($link, $q3) or die('Consulta fallida q3: ' . mysql_error());
+$q3x = mysqli_query($link, $q3) or die('Consulta fallida q3: ' . mysqli_error($link));
 
 //
 //	ENCABEZADO DE NOMBRE
@@ -190,7 +190,7 @@ while($dato2 = mysqli_fetch_array($q3x)) {
     //   $pdf->Cell(80,5,'consulta :'.$q4,10,0,'L',false);
     // $pdf->Multicell(180,5,'consulta :'.$q4,0,'L',false);
     // echo "<br><br>consulta :".$q4;
-    $q4x = mysqli_query($link, $q4) or die('Consulta fallida q4: ' . mysql_error());;
+    $q4x = mysqli_query($link, $q4) or die('Consulta fallida q4: ' . mysqli_error($link));;
 
     // CICLO DE REPETICION DE AREA
 
@@ -339,7 +339,7 @@ while($dato2 = mysqli_fetch_array($q3x)) {
 
             $qpx = mysqli_query($link, $qp)
                  or die('Consulta fallida qp, mostrando las materia recuperada, error: '
-                        . mysql_error());;
+                        . mysqli_error($link));;
 
             // consulta si la nota tiene recuperacion para sacar el promedio con recuperacion
             // y el promedio sin
@@ -347,7 +347,7 @@ while($dato2 = mysqli_fetch_array($q3x)) {
             // miro si la nota tiene recuperacion
 
 
-            if ($datorm["nota"]){
+            if (!empty($datorm["nota"])){
                 // se guarda la nota recuperada en el vector de recupracion
                 $nota_r[$materia_a] = $datorm["nota"];
                 $recupero = true;
