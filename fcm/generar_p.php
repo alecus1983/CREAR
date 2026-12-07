@@ -542,7 +542,7 @@ foreach ($list as $e) {
     $pdf->Cell(20, 5, enc('Puesto'), 1, 0, 'C', true);
     $pdf->Ln();
     $pdf->Cell(20, 5, $e, 1, 0, 'C');
-    $pdf->Cell(75, 5, enc(strtoupper($estudiante['nombres'] . " " . $estudiante['apellidos'])), 1, 0, 'C');
+    $pdf->Cell(75, 5, enc(mb_strtoupper($estudiante['nombres'] . " " . $estudiante['apellidos'], 'UTF-8')), 1, 0, 'C');
     $pdf->Cell(20, 5, enc($nivel), 1, 0, 'C');
     $pdf->Cell(20, 5, enc($jo->jornada), 1, 0, 'C');
     $pdf->Cell(25, 5, $year, 1, 0, 'C');

@@ -1,0 +1,320 @@
+[31-Oct-2026 18:08:53 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[31-Oct-2026 18:08:59 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[31-Oct-2026 18:39:28 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[07-Nov-2026 10:52:39 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.validar' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:770
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(770): mysqli->query()
+#1 /home/imcreati/public_html/fcm/find_nota_alumno.php(101): calificaciones->get_validar_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 770
+[07-Nov-2026 10:52:44 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.validar' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:770
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(770): mysqli->query()
+#1 /home/imcreati/public_html/fcm/find_nota_alumno.php(101): calificaciones->get_validar_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 770
+[07-Nov-2026 10:53:10 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.validar' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:770
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(770): mysqli->query()
+#1 /home/imcreati/public_html/fcm/find_nota_alumno.php(101): calificaciones->get_validar_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 770
+[07-Nov-2026 10:56:15 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/certificado.php on line 30
+[07-Nov-2026 10:56:15 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/certificado.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/certificado.php on line 30
+[07-Nov-2026 11:06:11 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/certificado.php on line 30
+[07-Nov-2026 11:06:11 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/certificado.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/certificado.php on line 30
+[07-Nov-2026 11:06:15 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/constancia.php on line 5
+[07-Nov-2026 11:06:15 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/constancia.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/constancia.php on line 5
+[07-Nov-2026 11:06:21 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/constancia.php on line 5
+[07-Nov-2026 11:06:21 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/constancia.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/constancia.php on line 5
+[07-Nov-2026 11:06:52 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/certificado.php on line 30
+[07-Nov-2026 11:06:52 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/certificado.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/certificado.php on line 30
+[07-Nov-2026 19:49:49 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:49:57 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:50:11 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:51:07 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:51:07 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:51:09 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:51:25 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:52:03 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/personas.php(65): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/board.php(15): personas->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:52:05 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:52:07 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:52:07 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:52:08 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:52:30 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/login.php(17): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/auth_handler.php(23): login->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:53:05 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:53:23 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[07-Nov-2026 19:53:32 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/personas.php(65): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/board.php(15): personas->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[08-Nov-2026 19:18:14 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[09-Nov-2026 07:39:00 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[09-Nov-2026 15:43:47 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[09-Nov-2026 15:44:27 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[09-Nov-2026 15:57:36 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[09-Nov-2026 15:59:24 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/calificaciones.php(118): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/notas_semanales_x.php(102): calificaciones->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[10-Nov-2026 03:34:30 America/Bogota] Error en esAlumnoODocente: Unknown column 'id_docentes' in 'field list'
+[10-Nov-2026 08:51:58 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[10-Nov-2026 08:51:58 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[11-Nov-2026 09:46:53 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[11-Nov-2026 12:15:33 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/personas.php(65): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/board.php(15): personas->__construct()
+#3 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[11-Nov-2026 12:15:34 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/imcreati/public_html/fcm/datos.php:132
+Stack trace:
+#0 /home/imcreati/public_html/fcm/datos.php(132): mysqli->__construct()
+#1 /home/imcreati/public_html/fcm/escolaridad.php(30): imcrea->__construct()
+#2 /home/imcreati/public_html/fcm/jornada.php(19): escolaridad->__construct()
+#3 /home/imcreati/public_html/fcm/listado_estudiantes.php(120): jornada->__construct()
+#4 {main}
+  thrown in /home/imcreati/public_html/fcm/datos.php on line 132
+[11-Nov-2026 15:13:45 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/certificado.php on line 30
+[11-Nov-2026 15:13:45 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/certificado.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/certificado.php on line 30
+[11-Nov-2026 15:16:19 America/Bogota] PHP Warning:  require(../fpdf/fpdf.php): Failed to open stream: No such file or directory in /home/imcreati/public_html/fcm/certificado.php on line 30
+[11-Nov-2026 15:16:19 America/Bogota] PHP Fatal error:  Uncaught Error: Failed opening required '../fpdf/fpdf.php' (include_path='.:/opt/alt/php85/usr/share/pear:/opt/alt/php85/usr/share/php:/usr/share/pear:/usr/share/php') in /home/imcreati/public_html/fcm/certificado.php:30
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/certificado.php on line 30
+[11-Nov-2026 15:17:50 America/Bogota] PHP Fatal error:  Uncaught Error: Class "FPDF" not found in /home/imcreati/public_html/fcm/certificado.php:224
+Stack trace:
+#0 {main}
+  thrown in /home/imcreati/public_html/fcm/certificado.php on line 224
+[11-Nov-2026 16:40:55 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.validar' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:770
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(770): mysqli->query()
+#1 /home/imcreati/public_html/fcm/find_nota_alumno.php(101): calificaciones->get_validar_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 770
+[11-Nov-2026 17:11:28 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.ponderado' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:342
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(342): mysqli->query()
+#1 /home/imcreati/public_html/fcm/rendiminento_alumno_periodo.php(21): calificaciones->get_rendimiento_alummno_periodo()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 342
+[20-Nov-2026 08:12:10 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 709
+[20-Nov-2026 08:16:47 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.c_2023' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:1380
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(1380): mysqli->query()
+#1 /home/imcreati/public_html/fcm/certificado.php(153): calificaciones->get_notas_bulk()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 1380
+[21-Nov-2026 11:16:59 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.c_2021' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:1380
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(1380): mysqli->query()
+#1 /home/imcreati/public_html/fcm/certificado.php(153): calificaciones->get_notas_bulk()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 1380
+[23-Nov-2026 01:33:46 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 766
+[23-Nov-2026 01:33:46 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1178
+[23-Nov-2026 01:53:12 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 719
+[23-Nov-2026 01:56:42 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 719
+[23-Nov-2026 09:31:15 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 719
+[23-Nov-2026 09:49:35 America/Bogota] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'imcreati_datam.c_2022' doesn't exist in /home/imcreati/public_html/fcm/calificaciones.php:1380
+Stack trace:
+#0 /home/imcreati/public_html/fcm/calificaciones.php(1380): mysqli->query()
+#1 /home/imcreati/public_html/fcm/certificado.php(153): calificaciones->get_notas_bulk()
+#2 {main}
+  thrown in /home/imcreati/public_html/fcm/calificaciones.php on line 1380
+[23-Nov-2026 10:00:16 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1087
+[23-Nov-2026 10:00:16 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1087
+[23-Nov-2026 10:00:16 America/Bogota] Error en get_persona_por_id: El ID de la persona debe ser un valor numérico.
+[23-Nov-2026 10:00:16 America/Bogota] Error en get_persona_por_id: El ID de la persona debe ser un valor numérico.
+[26-Nov-2026 11:43:21 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 667
+[04-Dec-2026 10:58:05 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1184
+[04-Dec-2026 10:58:05 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1184
+[04-Dec-2026 10:58:05 America/Bogota] Error en get_persona_por_id: El ID de la persona debe ser un valor numérico.
+[04-Dec-2026 10:58:05 America/Bogota] Error en get_persona_por_id: El ID de la persona debe ser un valor numérico.
+[04-Dec-2026 14:43:12 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1309
+[04-Dec-2026 16:55:27 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1448
+[04-Dec-2026 16:55:49 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1324
+[07-Dec-2026 09:21:34 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1309
+[07-Dec-2026 09:51:24 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1175
+[07-Dec-2026 10:34:56 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1457
+[07-Dec-2026 10:36:54 America/Bogota] Error en optener los datos de la persona a partir del codigo del alumno: No se encontró una persona con el ID proporcionado: 1448
