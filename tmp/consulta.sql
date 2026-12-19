@@ -966,3 +966,7 @@ describe imcreati_datam.c_2026
 
 
 delete from imcreati_datam.matricula  where id > 3559
+
+
+SELECT  DISTINCT materia.id_materia, materia.materia,  calificaciones.nota, docentes.nombres, docentes.apellidos FROM ((((calificaciones INNER JOIN alumnos ON  calificaciones.id_alumno = alumnos.id_alumno)  INNER JOIN logros ON calificaciones.id_logro = logros.id_logro)  INNER JOIN docentes ON calificaciones.id_docente = docentes.id_docente)  INNER JOIN materia ON calificaciones.id_materia = materia.id_materia)  INNER JOIN matricula ON calificaciones.id_alumno = matricula.id_alumno  AND	 matricula.id_grado =1 WHERE calificaciones.id_alumno=285 AND materia.id_materia =3 AND calificaciones.year ='2022' AND calificaciones.periodo =1 ORDER BY materia.id_area, materia.id_materia
+

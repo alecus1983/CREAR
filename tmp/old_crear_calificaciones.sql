@@ -1,5 +1,5 @@
 -- borra el contenido de los datos
--- DROP TABLE  imcreati_datam.c_2023;
+DROP TABLE  imcreati_datam.c_2023;
 /*
  * Consulta para agrupar las notas en  una nueva estructura
  * Cada fila representa un periodo de un estudiante
@@ -358,7 +358,8 @@ SELECT id_alumno, id_materia,
     null AS `l3_p4`
 
     
-FROM imcreati_data.calificaciones_2023
+FROM imcreati_data.calificaciones
 where id_alumno > 0
+and year = 2023
 GROUP BY id_alumno, id_materia
 order by  id_materia, id_alumno;
